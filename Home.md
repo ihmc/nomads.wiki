@@ -8,7 +8,7 @@ The primary components available as part of this project include:
 
 * [Mockets](https://github.com/ihmc/nomads/wiki/Mockets-Overview) - a UDP-based transport protocol that was primarily designed for wireless and mobile ad-hoc networks.
 
-* Group Manager - an implementation of the GruMP discovery and group management protocol.
+* [Group Manager](https://github.com/ihmc/nomads/wiki/Group-Manager-Overview) - an implementation of the GruMP discovery and group management protocol.
 
 * DisService - a Peer-to-Peer Dissemination Service that supports disruption tolerance, reliable group communication (much like reliable multicast), and a number of other features.
 
