@@ -1,0 +1,7 @@
+NetProxy is a transparent network proxy for legacy applications. In particular, it has been used to remap the TCP protocol used by applications to other protocols such as Mockets that provide better performance over a range of wireless and other degraded networks.
+
+NetProxy operates in two primary modes - Host mode and Gateway mode. In Host mode, NetProxy is installed an each node that runs legacy applications. In Gateway mode, it is installed on standalone nodes that sit between Local Area Network (LAN) segments and routers. Currently, Host mode and Gateway mode cannot be mixed in the same installation, but that capability will be available in the future.
+
+When operating in Host mode, NetProxy relies on the Tun/Tap driver to create a virtual network interface on the host. To use NetProxy, applications simply need to be reconfigured to use the IP address assigned to the virtual network interface. Host mode is supported on Win32 and UNIX/Linux systems.
+
+When operating in Gateway mode, NetProxy runs on a separate node (which is typically running UNIX/Linux) that has two network interfaces (typically Ethernet). The internal interface connects to the local LAN segment and the external interface connects to a router.
