@@ -10,7 +10,7 @@ The primary components available as part of this project include:
 
 * [Group Manager](https://github.com/ihmc/nomads/wiki/Group-Manager-Overview) - an implementation of the GruMP discovery and group management protocol.
 
-* DisService - a Peer-to-Peer Dissemination Service that supports disruption tolerance, reliable group communication (much like reliable multicast), and a number of other features.
+* [DisService](https://github.com/ihmc/nomads/wiki/DisService-Overview) - a Peer-to-Peer Dissemination Service that supports disruption tolerance, reliable group communication (much like reliable multicast), and a number of other features.
 
 * NetProxy - a transparent Network Proxy that remaps protocols (primarily TCP, but potentially other protocols as well) to other protocols such as Mockets and DisService. NetProxy can also support IP over non IP radios and networks.
 
