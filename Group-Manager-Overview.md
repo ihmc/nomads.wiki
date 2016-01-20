@@ -1,0 +1,1 @@
+This page will provide details about the GruMP protocol and the Group Manager implementation.
