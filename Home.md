@@ -6,7 +6,7 @@ Please note that we are adding documentation on an ongoing basis.
 
 The primary components available as part of this project include:
 
-* Mockets - a UDP-based transport protocol that was primarily designed for wireless and mobile ad-hoc networks.
+* [Mockets](https://github.com/ihmc/nomads/wiki/Mockets-Overview) - a UDP-based transport protocol that was primarily designed for wireless and mobile ad-hoc networks.
 
 * Group Manager - an implementation of the GruMP discovery and group management protocol.
 
