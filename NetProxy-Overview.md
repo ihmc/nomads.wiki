@@ -1,4 +1,3 @@
-# Introduction
 NetProxy is a transparent network proxy for legacy/COTS applications. In particular, it has been used to remap the TCP protocol used by applications to other protocols such as Mockets that provide better performance over a range of wireless and other degraded networks. Therefore, NetProxy is the component of the Agile Computing Middleware (ACM) that provides transparent integration between legacy/COTS applications and the middleware.
 
 NetProxy operates in two primary modes - Host mode and Gateway mode. In Host mode, NetProxy is installed an each node that runs legacy applications. In Gateway mode, it is installed on standalone nodes that sit between Local Area Network (LAN) segments and routers. Currently, Host mode and Gateway mode cannot be mixed in the same installation, but that capability will be available in the future.
@@ -25,9 +24,50 @@ The following list describes the main directories and content of the ACM NetProx
 - aci/conf - Folder containing all configuration files of NetProxy
 
 
+# Installation
+NetProxy is available for 32/64 bit Windows and Linux Operating Systems. It was successfully tested under the following versions and distributions:
+* Windows XP 32/64 bit
+* Windows 7 32/64 bit
+* Ubuntu Linux 12.04 LTS 32/64 bit
+* Fedora 17/18/19 64 bit
+* CentOS 7
+Installation of NetProxy once the executable has been compiled consists in installing and configuring the TUN/TAP virtual network interface. Note that the following steps are only necessary to use NetProxy in Host mode, as Gateway mode does not require the support of a virtual network interface.
+
+## Windows OS
+A Windows TUN/TAP driver is included in the OpenVPN project. Installers for the most common versions of Windows are available from the [download page](https://openvpn.net/index.php/download/community-downloads.html) of the project's website.
+
+Once download is complete, you can launch the installer. During the installation process, you will be asked to select the components to install. The only one required by NetProxy is the "TAP Virtual Ethernet Adapter", so all other boxes can be unchecked.
+
+When the installation of the TAP Virtual Adapter is finished, you should be able to see the TAP interface among the network interfaces of your machine and proceed with its configuration. For use with NetProxy, the TAP interface should be given a static network IP address and a subnet mask (typically, 255.255.255.0, but any mask is supported). Also, the MAC address of the TAP adapter has to be 02:0a:0c:00:X:Y, where X and Y are the same of the last two bytes of the IP address.
+So, if the static IP address assigned to the virtual TAP adapter is, for example, 192.168.1.2, the MAC address needs to be 02:0a:0c:00:01:02.
+
+## Linux OS
+A script to handle creation and configuration of a virtual TAP interface under Linux operating systems can be found in the aci/bin folder of this project. The script requires root privileges and the tunctl command.
+If that command is not available on your system but you still want to use the script to create and configure the TAP interface, you should install the relative package before proceeding. If you cannot install the tunctl command or it is not available for the Linux distribution under your use, it should still be possible to correctly install and configure a virtual TAP interface. This wiki will describe better what to do in this case in a dedicated paragraph below.
+
+### Installation and configuration of the TAP interface using the script
+The name of the installation script is _configureNetProxy.sh_. It needs to be run as root (for instance, using the "sudo" or the "su -" command). The correct usage is as follows:
+
+./configureNetProxy.sh -IPAddr \<IP\_ADDR\> [-subnetmask \<SUBNET\_MASK\>] [-user \<USER\_NAME\>]
+
+where:
+* IP\_ADDR is the IP address of the virtual TAP interface you will use to intercept traffic with NetProxy on the local machine;
+* SUBNET\_MASK is the subnet mask of the virtual subnetwork you want to create. By default it is 255.255.255.0
+* USER\_NAME is the name of the user to which you want to transfer the ownership of the virtual interface (if no name is specified, the superuser will be set and so NetProxy should also be run by root in order to access the TAP interface)
+
+### Manual installation and configuration of the TAP interface
+If, for any reason, it is not possible to install the TAP interface using the script, everything should be doable manually. The purpose of this section is to guide the user step by step through what should be done, but not how, as it might differ for different distribution/architecture.
+
+First of all, it is necessary to create a virtual TAP network interface called "tap0", and give its ownership to one of the users of your machine, if you do not to run NetProxy as root every time. Common ways to do this are the _tunctl_ or the _ifconfig_ commands.
+
+Once that is done, it is necessary to assign a static IP address to tap0 and a subnet mask (typically, 255.255.255.0, but any mask is supported). Also, NetProxy requires the MAC address of the TAP adapter to be 02:0a:0c:00:X:Y, where X and Y are the same of the last two bytes of the IP address.
+So, if the static IP address assigned to the virtual TAP adapter is, for example, 192.168.1.2, the MAC address has to be 02:0a:0c:00:01:02.
+
+
 # Configuration
 The aci/conf directory contains all configuration files of NetProxy in addition to those of other components of the Agile Computing Middleware. At startup, NetProxy will read the following files: _netproxy.cfg_, _proxyAddrMapping.cfg_, _proxyEndPoints.cfg_, and _proxyUniqueIDs.cfg_. Each file has a specific purpose and may contain several configuration parameters.
 This wiki will only go through the most important entries in each file, but brief explanations for each parameter can be found directly in the configuration files. The character '#' marks comments in NetProxy configuration files.
+
 
 ## netproxy.cfg
 This file allows to set a variety of different configuration parameters for NetProxy. The most important ones follow.
