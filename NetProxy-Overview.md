@@ -15,6 +15,13 @@ The Figure below shows a WAN/MANET/SATCOM network that connects three LANs. The 
 
 ![Example of a network that connect three LANs. The gateway of each LAN runs NetProxy in GM](https://github.com/ihmc/nomads/blob/master/docs/NetProxy%20Gateway%20Mode.jpg)
 
+NetProxy is available for 32/64 bit Windows and Linux Operating Systems. It was successfully tested under the following versions and distributions:
+* Windows XP 32/64 bit
+* Windows 7 32/64 bit
+* Ubuntu Linux 12.04 LTS 32/64 bit
+* Fedora 17/18/19 64 bit
+* CentOS 7
+
 
 # Project Structure
 The following list describes the main directories and content of the ACM NetProxy Project.
@@ -24,13 +31,19 @@ The following list describes the main directories and content of the ACM NetProx
 - aci/conf - Folder containing all configuration files of NetProxy
 
 
+# Compilation
+To compile NetProxy under Windows operating systems it is possible to open the NetProxy solution file using Microsoft Visual Studio and compile the application from there. Alternatively, it should be possible to compile NetProxy using the Cygwin environment under Windows and one of the makefile located in the aci/cpp/netProxy/linux folder. We have never tested this possibility.
+
+To compile NetProxy under Linux operating systems, the gcc compiler and the make and configure commands need to be installed on your system. The folder aci/cpp/netProxy/linux contains the necessary Makefiles:
+* Makefile, to build the debug version of NetProxy for 32 bit Linux distributions;
+* Makefile64, to build the debug version of NetProxy for 64 bit Linux distributions;
+* Makefile-opt, to build the release version (-O2 and other optimization options are given to gcc) of NetProxy for 32 bit Linux distributions;
+* Makefile64-opt, to build the release version (-O2 and other optimization options are given to gcc) of NetProxy for 64 bit Linux distributions.
+
+In order to launch compilation, open a terminal and change your current directory to your/path/to/aci/cpp/netProxy/linux. From there, type and execute the command "make -f MAKEFILE", where MAKEFILE is one of the Makefiles described above.
+
+
 # Installation
-NetProxy is available for 32/64 bit Windows and Linux Operating Systems. It was successfully tested under the following versions and distributions:
-* Windows XP 32/64 bit
-* Windows 7 32/64 bit
-* Ubuntu Linux 12.04 LTS 32/64 bit
-* Fedora 17/18/19 64 bit
-* CentOS 7
 Installation of NetProxy once the executable has been compiled consists in installing and configuring the TUN/TAP virtual network interface. Note that the following steps are only necessary to use NetProxy in Host mode, as Gateway mode does not require the support of a virtual network interface.
 
 ## Windows OS
