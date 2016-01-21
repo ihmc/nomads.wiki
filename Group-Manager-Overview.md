@@ -6,8 +6,8 @@ Inside the GroupManager configuration file grpMgr.properties, it is necessary to
 
 `# Currently these advertisements modes are supported:`
 
-UDP_BROADCAST
-UDP_MULTICAST
-UDP_MULTICAST_NORELAY
-XLAYER_BROADCAST
-XLAYER_MULTICAST
+`UDP_BROADCAST`
+`UDP_MULTICAST`
+`UDP_MULTICAST_NORELAY`
+`XLAYER_BROADCAST`
+`XLAYER_MULTICAST`
