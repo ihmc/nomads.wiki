@@ -1,0 +1,1 @@
+DisService can be configured by passing an optional configuration file to the DisServiceLauncher executable.
