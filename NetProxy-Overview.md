@@ -119,7 +119,7 @@ For instance, 192.168.1.1-5 identifies 5 different IP addresses that belong to t
 ## proxyEndPoints.cfg
 This file contains information about what traffic NetProxy needs to process.
 Each line is in the format:
-> SourceIP:SourcePort DestinationIP:DestinationPort ProcessingOptions
+> SourceIP\:SourcePort DestinationIP\:DestinationPort ProcessingOptions
 
 The format of pairs <**SourceIP:SourcePort** **DestinationIP:DestinationPort**> support ranges through hypens ('-') and any value that a field can assume by means of the star ('*') characher.
 
