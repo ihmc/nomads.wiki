@@ -2,4 +2,4 @@ DisService implements a [publish-subscribe](https://en.wikipedia.org/wiki/Publis
 
 DisService is written in C++. Its API can be use directly, or via proxies clients that connect to the DisServiceProxyServer via TCP connection.
 
-By default DisService proxy clients and server communicate on port 56487. A different port can be specified in the DisService configuration file.
+By default DisService proxy clients and server communicate on port 56487. A different port can be specified in the [DisService configuration](https://github.com/ihmc/nomads/wiki/DisService-Configuration) file.
