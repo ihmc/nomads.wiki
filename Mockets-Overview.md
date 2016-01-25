@@ -7,4 +7,4 @@ The Mockets Middleware allows applications to exploit one or more delivery servi
 
 Content:
 * Use examples
-* API
+* [Mockets API](https://github.com/ihmc/nomads/wiki/Mockets-API)
