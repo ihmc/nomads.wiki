@@ -5,6 +5,6 @@ Mockets is a communication Middleware specifically designed to address the chall
 
 The Mockets Middleware allows applications to exploit one or more delivery services on a per-message basis by choosing orthogonally between Reliable/Unreliable and Sequenced/Unsequenced transmission.
 
-Content:
+## Content:
 * Use examples
 * [Mockets API](https://github.com/ihmc/nomads/wiki/Mockets-API)
