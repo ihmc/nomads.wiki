@@ -69,7 +69,7 @@ where:
 * USER\_NAME is the name of the user to which you want to transfer the ownership of the virtual interface (if no name is specified, the superuser will be set and so NetProxy should also be run by root in order to access the TAP interface)
 
 ### Manual installation and configuration of the TAP interface
-If, for any reason, it is not possible to install the TAP interface using the script, everything should be doable manually. The purpose of this section is to guide the user step by step through what should be done, but not how, as it might differ for different distribution/architecture.
+If, for any reason, it is not possible to install the TAP interface using the script, everything should be doable manually. The purpose of this section is to guide the user step by step through what should be done, but not how, as it might differ for different distributions/architectures.
 
 First of all, it is necessary to create a virtual TAP network interface called "tap0", and give its ownership to one of the users of your machine, if you do not to run NetProxy as root every time. Common ways to do this are the _tunctl_ or the _ifconfig_ commands.
 
