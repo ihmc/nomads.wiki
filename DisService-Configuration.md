@@ -1,1 +1,1 @@
-DisService can be configured by passing an optional configuration file to the DisServiceLauncher executable.
+DisService can be configured by passing an optional configuration file to the `DisServiceLauncher` executable. This wiki will only go through the most important entries in each file, but brief explanations for each parameter can be found directly in the configuration files. The '#' character marks comments in DisService configuration files.
