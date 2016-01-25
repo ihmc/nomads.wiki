@@ -17,3 +17,8 @@ To compile DisService under Windows operating systems it is possible to open the
 To compile DisService under Linux operating systems, the gcc compiler and the make and configure commands need to be installed on your system. The folder `aci/cpp/DisService/linux` contains the necessary Makefile. The Makefile detects the local computer architecture and compiles the code accordingly.
 
 In order to launch compilation, open a terminal and change your current directory to `your/path/to/aci/cpp/DisService/linux`. From there, simply type and execute `make`.
+
+# Running DisService
+
+# Configuration
+The `aci/conf` directory contains the configuration file for DisService, in addition to those of other components of the Agile Computing Middleware. At startup, DisService will read the configuration file given as an argument to the executable. An example of such file can be found in `aci/conf/disService.properties`. Further information on DisService configuration parameters can be found at the [corresponding entry of this wiki](https://github.com/ihmc/nomads/wiki/DisService-Configuration).
