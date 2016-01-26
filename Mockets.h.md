@@ -1,6 +1,5 @@
 # Mockets.h
-[Mockets(3)](#test)
-1. Mocket(3)
+1. [Mockets(3)](#mocket3)
 1. setIdentifier(1)
 1. getIdentifier (0)	
 1. registerPeerUnreachableWarningCallback (2)
@@ -72,4 +71,13 @@
 
 # API Interface Presentation
 
-### void Mocket(const char *pszConfigFile = NULL, CommInterface *pCI = NULL, bool bDeleteCIWhenDone = false)
+### Mocket(3)
+***
+**Return type**: Void
+
+**Parameters**: 
+* const char *pszConfigFile = NULL Path to the configuration file.
+* CommInterface *pCI = NULL	
+* bool bDeleteCIWhenDone = false	
+
+Description:
