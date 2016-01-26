@@ -70,5 +70,6 @@
 1. enableTransmitLogging (1)
 
 
+# API Interface Presentation
 
-## Test
+## void Mocket(const char *pszConfigFile = NULL, CommInterface *pCI = NULL, bool bDeleteCIWhenDone = false)
