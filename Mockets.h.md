@@ -1,34 +1,35 @@
 # Mockets.h
+
 1. [Mockets(3)](#mocket3)
-1. setIdentifier(1)
-1. getIdentifier (0)	
-1. registerPeerUnreachableWarningCallback (2)
-1. registerSuspendReceivedWarningCallback (2)
-1. registerPeerReachableCallback (2)
-1. getStatistics (0)
-1. bind (2)
-1. connect(2)
-1. connect(3)
-1. connect (4)
-1. reEstablishConn (1)
-1. resumeAndRestoreState (2)
-1. connectAsync (2)
-1. finishConnect (0)
-1. getRemoteAddress (0)
-1. getRemotePort (0)
-1. getLocalAddress (0)
-1. getLocalPort (0)
-1. isConnected (0)
-1. close (0)
-1. suspend (2)
-1. getState (1)
-1. enableCrossSequencing (1)
-1. isCrossSequencingEnabled (0)
-1. getSender (2)
-1. getOutgoingBufferSize (0)
-1. send (8)
-1. gsend (8+)
-1. gsend (10)
+1. [setIdentifier(1)](#setidentifier1)
+1. [getIdentifier (0)](#getidentifier-0)	 
+1. [registerPeerUnreachableWarningCallback (2)](#registerpeerunreachablewarningcallback-2)
+1. [registerSuspendReceivedWarningCallback (2)](#mocket3)
+1. [registerPeerReachableCallback (2)](#mocket3)
+1. [getStatistics (0)](#mocket3)
+1. [bind (2)](#mocket3)
+1. [connect(2)](#mocket3)
+1. [connect(3)](#mocket3)
+1. [connect (4)](#mocket3)
+1. [reEstablishConn (1)](#mocket3)
+1. [resumeAndRestoreState (2)](#mocket3)
+1. [connectAsync (2)](#mocket3)
+1. [finishConnect (0)](#mocket3)
+1. [getRemoteAddress (0)](#mocket3)
+1. [getRemotePort (0)](#mocket3)
+1. [getLocalAddress (0)](#mocket3)
+1. [getLocalPort (0)](#mocket3)
+1. [isConnected (0)](#mocket3)
+1. [close (0)](#mocket3)
+1. [suspend (2)](#mocket3)
+1. [getState (1)](#mocket3)
+1. [enableCrossSequencing (1)](#mocket3)
+1. [isCrossSequencingEnabled (0)](#mocket3)
+1. [getSender (2)](#mocket3)
+1. [getOutgoingBufferSize (0)(#mocket3)
+1. [send (8)](#mocket3)
+1. [gsend (8+)](#mocket3)
+1. [gsend (10)](#mocket3)
 1. getNextMessageSize (1)
 1. getCumulativeSizeOfAvailableMessages (0)
 1. receive (3)
@@ -73,11 +74,370 @@
 
 ### Mocket(3)
 ***
-**Return type**: Void
+**Return type:** Void
 
-**Parameters**: 
+**Parameters:** 
 * const char *pszConfigFile = NULL Path to the configuration file.
+
 * CommInterface *pCI = NULL	
 * bool bDeleteCIWhenDone = false	
 
-Description:
+**Description:**
+The main class for a client application to use the Mockets communication library. Similar in functionality to a socket it is used by a client to establish a connection to a server and then communicate with the server.
+
+### SetIdentifier(1)
+***
+**Return type:** Void
+
+**Parameters:** 
+* const char *pszConfigFile = NULL User friendly identifier for this Mocket instance.	
+
+**Description:**
+Sets a string to use as the application or user friendly identifier for this Mocket instance. The identifier is used when sending out statistics and when logging information (some suggestions include the name of the application, the purpose for this Mocket, ...). The pszIdentifier may be set to NULL to clear a previously set identifier.
+
+**Note:**
+The string is copied internally, so the caller does not need to preserve it.
+
+### getIdentifier (0)
+***
+**Return type:** const char* Mocket’s instance identifier.
+
+**Parameters:** 
+* none
+
+**Description:**
+Returns the user friendly identifier for this Mocket instance, will return NULL if there is no identifier set.
+
+### registerPeerUnreachableWarningCallback (2)
+***
+**Return type:**  int Time in ms since last contact.
+
+**Parameters:** 
+* PeerUnreachableWarningCallbackFnPtr pCallbackFn Callback function to be invoked.
+* void *pCallbackArg Pointer to callback argument.
+
+
+**Description:**
+Register a callback function to be invoked when no data (or Keepalive) has been received from the peer’s Mocket. The callback will indicate the time (in milliseconds) since last contact, if the callback returns true, the Mocket connection will be closed. An optional argument (which will be passed in during the callback) may be passed when setting the callback.
+
+### registerSuspendReceivedWarningCallback (2)
+***
+**Return type:**  int Time in ms since the connection has been suspended.
+
+**Parameters:** 
+* PeerUnreachableWarningCallbackFnPtr pCallbackFn Callback function to be invoked.
+* void *pCallbackArg Pointer to callback argument.
+
+**Description:**
+Register a callback function to be invoked when a suspend message has been received. The callback will indicate the time (in milliseconds) since the connection has been suspended. An optional argument may be passed when setting the callback which will be passed in during the callback.
+
+### int registerPeerReachableCallback (2)
+***
+**Return type:** Int Time in ms since last contact.
+
+**Parameters:** 
+* PeerReachableCallbackFnPtr pCallbackFn Callback function to be invoked.
+* void *pCallbackArg Pointer to callback argument.
+
+**Description:**
+Register a callback function to be invoked once peerUnreachable has been invoked (and subsequently we have heard from the peer). The callback will indicate the time (in milliseconds) since last contact. An optional argument may be passed when setting the callback which will be passed in during the callback.
+
+### getStatistics (0)
+***
+**Return type:** MocketStats * Pointer to Statistics class.
+
+**Parameters:** 
+* None
+
+**Description:**
+Returns a pointer to the Statistics class that maintains statistics about this Mocket connection.
+
+**Note:**
+This must not be deallocated by the caller.
+
+### bind (2)
+***
+**Return type:** int 0	Success; <0 Error code.
+
+**Parameters:** 
+* const char *pszBindAddr Address string
+* uint16 ui16BindPort Port
+
+
+**Description:**
+Binds the local end point to a particular address (interface) and port. Calls to this method will work if invoked before calling 'connect()', otherwise, it will return an error code.
+
+**Note:**
+Must be invoked before connect.
+
+### connect (2)
+***
+**Return type:** int 0	Success; <0 Error code.
+
+**Parameters:** 
+* const char *pszRemoteHost String containing the remote host address.
+* uint16 ui16RemotePort	Remote host port.
+
+**Description:**
+Attempt to connect to a Mocket Server at the specified remote host on the specified remote port. The host may be a hostname that can be resolved to an IP address or an IP address in string format (e.g. "127.0.0.1"). The default connect timeout is 30 seconds. Returns 0 if successful or a negative value in case of failure.
+
+### connect (3)
+***
+**Return type:** int 0	Success; <0 Error code.
+
+**Parameters:** 
+* const char *pszRemoteHost String containing the remote host address.
+* uint16 ui16RemotePort Remote host port.
+* int64 i64Timeout Timeout.
+
+**Description:**
+Same as the connect method above with the additional capability of specifying an explicit timeout value. The timeout value must be in milliseconds.
+
+### connect (4)
+***
+**Return type:** int 0	Success; <0 Error code.
+
+**Parameters:** 
+* const char *pszRemoteHost String containing the remote host address.
+* uint16 ui16RemotePort	Remote host port.
+* bool bPreExchangeKeys	Secury key exchange flag.
+* int64 i64Timeout = 0	Timeout.
+
+
+**Description:**
+Same as the connect method above with the additional capability of specifying an explicit timeout value and to specify if security keys should be exchange at connection time. The timeout value must be in milliseconds. If security keys are exchanged reEstablishConn (supports change in the network attachment point) is supported both for client and server side while simpleSuspend only for client side. A default value can be used for the timeout parameter.
+
+### reEstablishConn (1)
+***
+**Return type:** int 0	Success; <0 Error code.
+
+**Parameters:** 
+* uint32 ui32ReEstablishTimeout = DEFAULT_RESUME_TIMEOUT
+
+
+**Description:**
+Connect to the remote host after a change of the machine's IP address and/or port due to a change in the network attachment. Returns 0 if successful or a negative value in case of failure.
+
+### resumeAndRestoreState (2)
+***
+**Return type:** int 0	Success; <0 Error code.
+
+**Parameters:** 
+NOMADSUtil::Reader *pr
+uint32 ui32ReEstablishTimeout = DEFAULT_RESUME_TIMEOUT
+
+
+**Description:**
+Initialize a new Mocket after a suspension, then create an objectDefroster to extract values from the previous node. Finally it Connect to the remote host and exchange the messages ack and resume.
+
+### connectAsync (2)
+***
+**Return type:** int 0	Success; <0 Error code.
+
+**Parameters:** 
+* const char *pszRemoteHost String containing the remote host address.
+* uint16 ui16RemotePort Remote host port.
+
+**Description:**
+Attempt to connect to a Mocket Server at the specified remote host on the specified remote port. The host may be a hostname that can be resolved to an IP address or an IP address in string format (e.g. "127.0.0.1"). The connection attempt is asynchronous, this call will return 0 on success and a callback will notify the application when the connection attempt succeeded or failed. Returns a negative value in case of failure.
+
+### finishConnect (0)
+***
+**Return type:** Int 1 Connection is established; 0	Connection process is in progress; <0	Error code.
+
+**Parameters:** 
+* None
+
+**Description:**
+Check whether a connection has been established for this Mocket. To use with connectAsync.  Returns 1 if the connection is established, 0 if the connection process is in progress, <0 (the error code returned by connect()) if the connection process failed (no connection was established).
+
+###  getRemoteAddress (0)
+***
+**Return type:** uint32 Remote Host Address
+
+**Parameters:** 
+* None
+
+**Description:**
+Return the remote host address to which the connection has been established.
+
+###  getRemotePort (0)
+***
+**Return type:** uint16 Remote Host Port
+
+**Parameters:** 
+* None
+
+**Description:**
+Return the remote port to which the connection has been established.
+
+###  getLocalAddress (0)
+***
+**Return type:** uint32 Local host connection bounded address.
+
+**Parameters:** 
+* None
+
+**Description:**
+Return the remote host address to which the connection has been established.
+
+###  getLocalPort (0)
+***
+**Return type:** uint16 Local host connection bounded port.
+
+**Parameters:** 
+* None
+
+**Description:**
+Return the port on the local host to which this connection is bounded to.
+
+###  isConnected (0)
+***
+**Return type:** bool True Mocket is connected; False Mocket is not connected.
+
+**Parameters:** 
+* None
+
+**Description:**
+Returns true if the Mocket is currently connected.
+
+###  close (0)
+***
+**Return type:** int 0 Success; <0 Error code
+
+**Parameters:** 
+* None
+
+**Description:**
+Closes the current open connection to a remote endpoint. Returns 0 if the connection is being closed, <0 in case of error.
+
+###  suspend (2)
+***
+**Return type:** int 0 Success; <0 Error code
+
+**Parameters:** 
+* uint32 ui32FlushDataTimeout = DEFAULT_FLUSH_DATA_TIMEOUT 
+* uint32 ui32SuspendTimeout = DEFAULT_SUSPEND_TIMEOUT
+
+
+**Description:**
+Invoked by the application to suspend the Mocket. Returns 0 in case of the connection being suspended, <0 in case of error.
+
+
+###  getState (1)
+***
+**Return type:** int 0 Success; <0 Error code
+
+**Parameters:** 
+* NOMADSUtil::Writer *pw
+
+
+**Description:**
+Invoked by the application if suspend ends with success. Create an ObjectFreezer that contains the state of the Mocket connection.
+
+###  enableCrossSequencing (1)
+***
+**Return type:** int 0 Success; <0 Error code
+
+**Parameters:** 
+* bool bEnable 	True for enabling Cross Sequencing.
+
+
+**Description:**
+Enables or disables Cross Sequencing across the reliable sequenced and unreliable sequenced packets.
+
+###  isCrossSequencingEnabled (0)
+***
+**Return type:** bool True CrossSequencing is enabled; False CrossSequencing not enabled.
+
+**Parameters:** 
+* none
+
+**Description:**
+Returns the current setting for cross sequencing.
+
+###  getSender (2)
+***
+**Return type:** MessageSender Instance of the MessageSender class.
+
+**Parameters:** 
+* bool bReliable True for reliable.
+* bool bSequenced True for sequenced.
+
+
+**Description:**
+Obtains a new sender for the specified combination of reliability and sequencing parameters.
+
+### getOutgoingBufferSize (0)
+***
+**Return type:** uint32 Space available in bytes.
+
+**Parameters:** 
+* none
+
+**Description:**
+Returns the amount of space available in the outgoing (transmit) buffer, which implies that any call to send() or gsend() with a message size that is less than this value will not block.
+
+**Note:**
+Large messages may be fragmented, resulting in the message using up more space, therefore, do not assume this is an exact value.
+
+### send (8)
+***
+**Return type:** int 0 Success; <0 Error code.
+
+**Parameters:** 
+* bool bReliable True for reliable.
+* bool bSequenced True for sequenced.
+* const void *pBuf Message buffer pointer.
+* uint32 ui32BufSize Buffer size.
+* uint16 ui16Tag Tag value.
+* uint8 ui8Priority Message priority.
+* uint32 ui32EnqueueTimeout Enqueueing timeout.
+* uint32 ui32RetryTimeout Retransmission timeout.
+
+**Description:**
+Enqueues the specified data for transmission using the specified reliability and sequencing requirements. The tag identifies the type of the packet and the priority indicates the priority for the packet. The enqueue timeout indicates the length of time in milliseconds for which the method will wait. If there is no room in the outgoing buffer (a zero value indicates wait forever). The retry timeout indicates the length of time for which the transmitter will retransmit the packet to ensure successful delivery (a zero value indicates retry with no time limit). Returns 0 if successful, <0 in case of error.
+
+### gsend (8+)
+***
+**Return type:** int 0 Success; <0 Error code.
+
+**Parameters:** 
+* bool bReliable True for reliable.
+* bool bSequenced True for sequenced.
+* uint16 ui16Tag Tag value.
+* uint8 ui8Priority Message priority.
+* uint32 ui32EnqueueTimeout Enqueueing timeout.
+* uint32 ui32RetryTimeout Retransmission timeout.
+* const void *pBuf1 Message Buffer pointer.
+* uint32 ui32BufSize1 Message Buffer size.
+* …	
+
+**Description:**
+Variable argument version of send (to handle a gather write). Caller can pass in any number of buffer and buffer size pairs.
+
+**Note:**
+The last argument, after all buffer and buffer size pairs, must be NULL.
+
+### gsend (10)
+***
+**Return type:** int 0 Success; <0 Error code.
+
+**Parameters:** 
+* bool bReliable True for reliable.
+* bool bSequenced True for sequenced.
+* uint16 ui16Tag Tag value.
+* uint8 ui8Priority Message priority.
+* uint32 ui32EnqueueTimeout Enqueueing timeout.
+* uint32 ui32RetryTimeout Retransmission timeout.
+* const void *pBuf1 Message Buffer pointer.
+* uint32 ui32BufSize1 Message Buffer size.
+* va_list valist1 	
+* va_list valist2	
+
+
+**Description:**
+Variable argument version of send (to handle a gather write).
+
+**Note:**
+The last argument, after all buffer and buffer size pairs, must be NULL.
