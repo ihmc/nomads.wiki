@@ -26,7 +26,7 @@
 1. [enableCrossSequencing (1)](#enablecrosssequencing-1)
 1. [isCrossSequencingEnabled (0)](#iscrosssequencingenabled-0)
 1. [getSender (2)](#getsender-2)
-1. [getOutgoingBufferSize (0)(#getoutgoingbuffersize-0)
+1. [getOutgoingBufferSize (0)](#getoutgoingbuffersize-0)
 1. [send (8)](#send-8)
 1. [gsend (8+)](#gsend-8)
 1. [gsend (10)](#gsend-10)
