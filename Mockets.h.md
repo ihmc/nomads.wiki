@@ -441,3 +441,180 @@ Variable argument version of send (to handle a gather write).
 
 **Note:**
 The last argument, after all buffer and buffer size pairs, must be NULL.
+
+### getCumulativeSizeOfAvailableMessages (0)
+***
+**Return type:** uint32 >0 Cumulative size of all messages that are ready to be delivered, 0 No messages available.
+
+**Parameters:** 
+* none
+
+**Description:**
+Returns the cumulative size of all messages that are ready to be delivered to the application or 0 in the case of no messages being available.
+
+**Note:**
+This method does not provide an indication that the connection has been closed.
+
+### receive (3)
+***
+**Return type:** int 0 No data, -1 Connection being closed, >0 Number of bytes that were copied into the buffer.
+
+**Parameters:** 
+* void *pBuf Message buffer.
+* uint32 ui32BufSize Message buffer size.
+* int64 i64Timeout = 0 No data timeout.
+
+
+**Description:**
+Retrieves the data from next message that is ready to be delivered to the application. At most ui32BufSize bytes are copied into the specified buffer. Not specifying a timeout or a timeout of 0 implies that the default timeout should be used whereas a timeout of -1 implies wait indefinitely. Returns the number of bytes that were copied into the buffer, -1 in case of the connection being closed, 0 in case no data is available within the specified timeout.
+
+**Note:**
+Any additional data in the packet that will not fit in the buffer is discarded.
+
+### receive (2)
+***
+**Return type:** int 0 No data, -1 Connection being closed, >0 Number of bytes that were copied into the buffer.
+
+**Parameters:** 
+* void **ppBuf Pointer to ppbuf.
+* int64 i64Timeout = 0	No data timeout.
+
+**Description:**
+Retrieves the data from next message that is ready to be delivered to the application. A new buffer of the size necessary for the message is allocated and the pointer to the buffer is copied into ppBuf. Not specifying a timeout or a timeout of 0 implies that the default timeout should be used whereas a timeout of -1 implies wait indefinitely. Returns the number of bytes that were copied into the buffer, -1 in case of the connection being closed, 0 in case no data is available within the specified timeout.
+
+**Note:**
+* This method is inefficient because it results in a new memory allocation for every receive. Consider using getNextMessageSize and maintaining a single buffer in the application.
+* The application is responsible for deallocating the memory by calling free().
+
+### sreceive (3+)
+***
+**Return type:** int 0 No data, -1 Connection being closed, >0 Number of bytes that were copied into the buffer.
+
+**Parameters:** 
+* int64 i64Timeout No data dimeout.
+* void *pBuf1 Message buffer.
+* uint32 ui32BufSize1 Message buffer size.
+* …	
+
+**Description:**
+Retrieves the data from the next message that is ready to be delivered to the application. Not specifying a timeout or a timeout of 0 implies that the default timeout should be used whereas a timeout of -1 implies wait indefinitely. The data is scattered into the buffers that are passed into the method. The pointer to the buffer and the buffer size arguments must be passed in pairs. The last argument should be NULL. Returns the number of bytes that were copied into the buffers, -1 in case of the connection being closed, 0 in case no data is available within the specified timeout.
+
+**Note:**
+* If the caller passes in three buffers, (e.g., sreceive (-1, pBufOne, 8, pBufTwo, 1024, pBufThree, 4096)), and the method returns 4000, the implication is that 8 bytes were read into pBufOne, 1024 bytes into pBufTwo, and the remaining 2968 bytes into pBufThree.
+* Any additional data in the packet that will not fit in the buffers is discarded.
+
+### replace (9)
+***
+**Return type:** int 0 Success, <0 Error code
+
+**Parameters:** 
+* bool bReliable True for reliable.
+* bool bSequenced True for sequenced.
+* const void *pBuf Pointer to data buffer.
+* uint32 ui32BufSize Data buffer size.
+* uint16 ui16OldTag Tag to look for.
+* uint16 ui16NewTag New tag.
+* uint8 ui8Priority New priority.
+* uint32 ui32EnqueueTimeout New enqueuer timeout.
+* uint32 ui32RetryTimeout New retry timeout.
+
+
+**Description:**
+First cancels any previously enqueued messages that have been tagged with the specified OldTag value and then transmits the new message using the specified parameters. See documentation for cancel() and send() for more details.
+
+**Note:**
+There may be no old messages to cancel - in which case this call behaves just like a send().
+
+### replace (9)
+***
+**Return type:** int 0 Success, <0 Error code
+
+**Parameters:** 
+* bool bReliable True for reliable.
+* bool bSequenced True for sequenced.
+* uint16 ui16TagId  Tag to look for.
+
+**Description:**
+Cancels (deletes) previously enqueued messages that have been tagged with the specified tag 
+
+**Note:**
+Note that the messages may be pending transmission (which applies to all flows) or may have already been transmitted but not yet acknowledged (which only applies to reliable flows).
+
+
+### setConnectionLingerTime (1)
+***
+**Return type:** int 0 Success, <0 Error code
+
+**Parameters:** 
+* uint32 ui32LingerTime	Unsent data timeout.
+
+**Description:**
+Sets the length of time (in milliseconds) for which a connection should linger before closing in case there is unsent data. A timeout value of 0 implies that the connection should wait indefinitely until all data has been sent.
+
+
+### getConnectionLingerTime (0)
+***
+**Return type:** uint32 Linger time.
+
+**Parameters:** 
+* none
+
+**Description:**
+Returns the current setting for the connection linger time.
+
+### getMTU (0)
+***
+**Return type:** uint16 MTU.
+
+**Parameters:** 
+* none
+
+**Description:**
+Returns the current MTU that is in effect
+
+### getMTU (0)
+***
+**Return type:** uint16 MTU.
+
+**Parameters:** 
+* none
+
+**Description:**
+Returns the current MTU that is in effect.
+
+### getMaximumMTU (0)
+***
+**Return type:** uint16 Maximum MTU.
+
+**Parameters:** 
+* none
+
+**Description:**
+Returns the maximum MTU that may be used
+
+### activateBandwidthEstimation (1)
+***
+**Return type:** int 0 Success, <0 Error code
+
+**Parameters:** 
+* uint16 ui16InitialAssumedBandwidth = DEFAULT_INITIAL_ASSUMED_BANDWIDTH Assumed Bandwidth.
+
+**Description:**
+Activates bandwidth estimation.
+
+**Note:**
+Must be called after connect().
+
+### activateCongestionControl (0)
+***
+**Return type:** int 0 Success, <0 Error code
+
+**Parameters:** 
+* none.
+
+**Description:**
+Activates congestion control.
+
+**Note:**
+Must be called after connect().
+
