@@ -30,12 +30,12 @@
 1. [send (8)](#send-8)
 1. [gsend (8+)](#gsend-8)
 1. [gsend (10)](#gsend-10)
-1. [getNextMessageSize (1)](#gsend-10)
-1. [getCumulativeSizeOfAvailableMessages (0)](#gsend-10)
-1. [receive (3)](#gsend-10)
-1. [receive (2)](#gsend-10)
-1. [sreceive (3+)](#gsend-10)
-1. [replace (9)](#gsend-10)
+1. [getNextMessageSize (1)](#getnextmessagesize-1)
+1. [getCumulativeSizeOfAvailableMessages (0)](#getcumulativesizeofavailablemessages-0)
+1. [receive (3)](#receive-3)
+1. [receive (2)](#receive-2)
+1. [sreceive (3+)](#sreceive-3)
+1. [replace (9)](#replace-9)
 1. [cancel (3)](#gsend-10)
 1. [setConnectionLingerTime (1)](#gsend-10)
 1. getConnectionLingerTime (0)](#gsend-10)
@@ -534,7 +534,7 @@ First cancels any previously enqueued messages that have been tagged with the sp
 **Note:**
 There may be no old messages to cancel - in which case this call behaves just like a send().
 
-### replace (9)
+### cancel(9)
 ***
 **Return type:** int 0 Success, <0 Error code
 
