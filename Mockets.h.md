@@ -43,9 +43,9 @@
 1. [getMaximumMTU (0)](#getmaximummtu-0)
 1. [activateBandwidthEstimation (1)](#activatebandwidthestimation-1)
 1. [activateCongestionControl (0)](#activatecongestioncontrol-0)
-1. [debugStateCapture (0)](#gsend-10)
-1. [useTwoWayHandshake (0)](#gsend-10)
-1. [setTransmitRateLimit (1)[gsend (10)](#gsend-10)
+1. [debugStateCapture (0)](#debugstatecapture-0)
+1. [useTwoWayHandshake (0)](#usetwowayhandshake-0)
+1. [setTransmitRateLimit (1)](#settransmitratelimit-1)
 
 ### API METHODS FOR EASY CONFIGURATION OF SATELLITE LINKS
 
