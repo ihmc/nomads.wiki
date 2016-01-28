@@ -36,10 +36,10 @@
 1. [receive (2)](#receive-2)
 1. [sreceive (3+)](#sreceive-3)
 1. [replace (9)](#replace-9)
-1. [cancel (3)](#gsend-10)
-1. [setConnectionLingerTime (1)](#gsend-10)
-1. getConnectionLingerTime (0)](#gsend-10)
-1. [getMTU (0)](#gsend-10)
+1. [cancel (3)](#cancel3)
+1. [setConnectionLingerTime (1)](#setconnectionlingertime-1)
+1. [getConnectionLingerTime (0)](#getconnectionlingertime-0)
+1. [getMTU (0)](#getmtu-0)
 1. [getMaximumMTU (0)](#gsend-10)
 1. [activateBandwidthEstimation (1)](#gsend-10)
 1. [activateCongestionControl (0)](#gsend-10)
@@ -580,16 +580,6 @@ Returns the current setting for the connection linger time.
 
 **Description:**
 Returns the current MTU that is in effect
-
-### getMTU (0)
-***
-**Return type:** uint16 MTU.
-
-**Parameters:** 
-* none
-
-**Description:**
-Returns the current MTU that is in effect.
 
 ### getMaximumMTU (0)
 ***
