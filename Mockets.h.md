@@ -30,22 +30,22 @@
 1. [send (8)](#send-8)
 1. [gsend (8+)](#gsend-8)
 1. [gsend (10)](#gsend-10)
-1. getNextMessageSize (1)
-1. getCumulativeSizeOfAvailableMessages (0)
-1. receive (3)
-1. receive (2)
-1. sreceive (3+)
-1. replace (9)
-1. cancel (3)
-1. setConnectionLingerTime (1)
-1. getConnectionLingerTime (0)
-1. getMTU (0)
-1. getMaximumMTU (0)
-1. activateBandwidthEstimation (1)
-1. activateCongestionControl (0)
-1. debugStateCapture (0)
-1. useTwoWayHandshake (0)
-1. setTransmitRateLimit (1)
+1. [getNextMessageSize (1)](#gsend-10)
+1. [getCumulativeSizeOfAvailableMessages (0)](#gsend-10)
+1. [receive (3)](#gsend-10)
+1. [receive (2)](#gsend-10)
+1. [sreceive (3+)](#gsend-10)
+1. [replace (9)](#gsend-10)
+1. [cancel (3)](#gsend-10)
+1. [setConnectionLingerTime (1)](#gsend-10)
+1. getConnectionLingerTime (0)](#gsend-10)
+1. [getMTU (0)](#gsend-10)
+1. [getMaximumMTU (0)](#gsend-10)
+1. [activateBandwidthEstimation (1)](#gsend-10)
+1. [activateCongestionControl (0)](#gsend-10)
+1. [debugStateCapture (0)](#gsend-10)
+1. [useTwoWayHandshake (0)](#gsend-10)
+1. [setTransmitRateLimit (1)[gsend (10)](#gsend-10)
 
 ### API METHODS FOR EASY CONFIGURATION OF SATELLITE LINKS
 
@@ -435,12 +435,21 @@ The last argument, after all buffer and buffer size pairs, must be NULL.
 * va_list valist1 	
 * va_list valist2	
 
-
 **Description:**
 Variable argument version of send (to handle a gather write).
 
 **Note:**
 The last argument, after all buffer and buffer size pairs, must be NULL.
+
+### getNextMessageSize (1)
+***
+**Return type:** int 0 Success; <0 Error code.
+
+**Parameters:** 
+* int64 i64Timeout = 0 No data timeout.
+
+**Description:**
+If no message is available, the call will block based on the timeout parameter. Not specifying a timeout or a timeout of 0 implies that the default timeout should be used whereas a timeout of -1 implies wait indefinitely.
 
 ### getCumulativeSizeOfAvailableMessages (0)
 ***
