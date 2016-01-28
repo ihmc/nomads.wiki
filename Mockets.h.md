@@ -534,7 +534,7 @@ First cancels any previously enqueued messages that have been tagged with the sp
 **Note:**
 There may be no old messages to cancel - in which case this call behaves just like a send().
 
-### cancel(9)
+### cancel(3)
 ***
 **Return type:** int 0 Success, <0 Error code
 
