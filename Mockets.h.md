@@ -657,7 +657,7 @@ Set a bandwidth limit on the outgoing flow of data. ui32TransmitRateLimit is spe
 **Description:**
 Set a bandwidth limit on the outgoing flow of data. ui32TransmitRateLimit is specified in bytes per second. A value of 0 indicates no limit
 
-### vsetKeepAliveTimeout (1)
+### setKeepAliveTimeout (1)
 ***
 **Return type:** none
 
