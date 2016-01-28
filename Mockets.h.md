@@ -49,19 +49,19 @@
 
 ### API METHODS FOR EASY CONFIGURATION OF SATELLITE LINKS
 
-1. setKeepAliveTimeout (1)
-1. disableKeepAlive (0)
-1. setInitialAssumedRTT (1)
-1. setMaximumRTO (1)
-1. setMinimumRTO (1)
-1. setRTOFactor (1)
-1. setRTOConstant (1)	
-1. disableRetransmitCountFactorInRTO (0)
-1. setMaximumWindowSize (1)
-1. setSAckTransmitTimeout (1)
-1. setConnectTimeout (1)
-1. setUDPReceiveConnectionTimeout (1)	
-1. setUDPReceiveTimeout (1)
+1. setKeepAliveTimeout (1)[setTransmitRateLimit (1)](#settransmitratelimit-1)
+1. disableKeepAlive (0)[setTransmitRateLimit (1)](#settransmitratelimit-1)
+1. setInitialAssumedRTT (1)[setTransmitRateLimit (1)](#settransmitratelimit-1)
+1. setMaximumRTO (1)[setTransmitRateLimit (1)](#settransmitratelimit-1)
+1. setMinimumRTO (1)[setTransmitRateLimit (1)](#settransmitratelimit-1)
+1. setRTOFactor (1)[setTransmitRateLimit (1)](#settransmitratelimit-1)
+1. setRTOConstant (1)	[setTransmitRateLimit (1)](#settransmitratelimit-1)
+1. disableRetransmitCountFactorInRTO (0)[setTransmitRateLimit (1)](#settransmitratelimit-1)
+1. setMaximumWindowSize (1)[setTransmitRateLimit (1)](#settransmitratelimit-1)
+1. setSAckTransmitTimeout (1)[setTransmitRateLimit (1)](#settransmitratelimit-1)
+1. setConnectTimeout (1)[setTransmitRateLimit (1)](#settransmitratelimit-1)
+1. setUDPReceiveConnectionTimeout (1)	[setTransmitRateLimit (1)](#settransmitratelimit-1)
+1. setUDPReceiveTimeout (1)[setTransmitRateLimit (1)](#settransmitratelimit-1)
 
 ### API METHODS FOR GENERAL UTILITIES
 
@@ -657,4 +657,154 @@ Set a bandwidth limit on the outgoing flow of data. ui32TransmitRateLimit is spe
 **Description:**
 Set a bandwidth limit on the outgoing flow of data. ui32TransmitRateLimit is specified in bytes per second. A value of 0 indicates no limit
 
+### vsetKeepAliveTimeout (1)
+***
+**Return type:** none
+
+**Parameters:** 
+* uint16 ui16Timeout Keep alive timeout.
+
+**Description:**
+Set the keep Alive Timeout.
+
 **Note:**
+Even when keepAlive are disabled this timeout is used to trigger peerUnreachable callbacks.
+
+### disableKeepAlive (0)
+***
+**Return type:** none
+
+**Parameters:** 
+* none
+
+**Description:**
+Disable the keep alive function.
+
+**Note:**
+
+### setInitialAssumedRTT (1)
+***
+**Return type:** none
+
+**Parameters:** 
+* uint32 ui32RTT RTT value.
+
+**Description:**
+Set the initial assumed RTT.
+
+**Note:**
+InitialAssumedRTT, minimumRTT and maximumRTT are used together to calculate the retransmission timeout (RTO) of packets.
+
+### setMaximumRTO (1)
+***
+**Return type:** none
+
+**Parameters:** 
+* uint32 ui32RTO RTO value.
+
+**Description:**
+Set the maximum RTO.
+
+**Note:**
+The value of the maximum RTO is zero by default. A value of zero means no maximum RTO
+
+### setMinimumRTO (1)
+***
+**Return type:** none
+
+**Parameters:** 
+* uint32 ui32RTO RTO value.
+
+**Description:**
+Set minimum RTO.
+
+### setRTOFactor (1)
+***
+**Return type:** none
+
+**Parameters:** 
+* float fRTOFactor RTO factor value.
+
+**Description:**
+Set RTO factor.
+
+**Note:**
+RTO factor and RTO constant are used in the calculation of the RTO for the packet according to this formula:
+ 			_fSRTT + RTOConstant) * RTOFactor * (1 + pWrapper->getRetransmitCount()
+
+### setRTOConstant (1)
+***
+**Return type:** none
+
+**Parameters:** 
+* uint16 ui16RTOConstant RTO constant value.
+
+**Description:**
+Set RTO constant.
+
+**Note:**
+RTO factor and RTO constant are used in the calculation of the RTO for the packet according to this formula:
+ 		_fSRTT + RTOConstant) * RTOFactor * (1 + pWrapper->getRetransmitCount()
+
+### disableRetransmitCountFactorInRTO (0)
+***
+**Return type:** none
+
+**Parameters:** 
+* none
+
+**Description:**
+Disables the the factor (1 + pWrapper->getRetransmitCount()) from RTO calculation.
+
+### setMaximumWindowSize (1)
+***
+**Return type:** none
+
+**Parameters:** 
+* uint32 ui32WindowSize	Window size value.
+
+**Description:**
+Set maximum window Size.
+
+### setSAckTransmitTimeout (1)
+***
+**Return type:** none
+
+**Parameters:** 
+* uint16 ui16SAckTransTO SACK transmit timeout value.
+
+**Description:**
+Set SACK transmit timeout.
+
+### setConnectTimeout (1)
+***
+**Return type:** none
+
+**Parameters:** 
+* uint32 ui32ConnectTO Connection timeout value.
+
+**Description:**
+Set connection timeout.
+
+### setUDPReceiveConnectionTimeout (1)
+***
+**Return type:** none
+
+**Parameters:** 
+* uint16 ui16UDPRecConTO Low level socket connection timeout value.
+
+**Description:**
+Low level socket timeout at connection time.
+
+### setUDPReceiveTimeout (1)
+***
+**Return type:** none
+
+**Parameters:** 
+* uint16 ui16UDPRecTO Low level socket connection timeout value.
+
+**Description:**
+Low level socket timeout after connection is open.
+
+**Note:**
+After connection is open.
