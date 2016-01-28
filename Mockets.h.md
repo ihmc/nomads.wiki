@@ -49,19 +49,19 @@
 
 ### API METHODS FOR EASY CONFIGURATION OF SATELLITE LINKS
 
-1. setKeepAliveTimeout (1)[setTransmitRateLimit (1)](#settransmitratelimit-1)
-1. disableKeepAlive (0)[setTransmitRateLimit (1)](#settransmitratelimit-1)
-1. setInitialAssumedRTT (1)[setTransmitRateLimit (1)](#settransmitratelimit-1)
-1. setMaximumRTO (1)[setTransmitRateLimit (1)](#settransmitratelimit-1)
-1. setMinimumRTO (1)[setTransmitRateLimit (1)](#settransmitratelimit-1)
-1. setRTOFactor (1)[setTransmitRateLimit (1)](#settransmitratelimit-1)
-1. setRTOConstant (1)	[setTransmitRateLimit (1)](#settransmitratelimit-1)
-1. disableRetransmitCountFactorInRTO (0)[setTransmitRateLimit (1)](#settransmitratelimit-1)
-1. setMaximumWindowSize (1)[setTransmitRateLimit (1)](#settransmitratelimit-1)
-1. setSAckTransmitTimeout (1)[setTransmitRateLimit (1)](#settransmitratelimit-1)
-1. setConnectTimeout (1)[setTransmitRateLimit (1)](#settransmitratelimit-1)
-1. setUDPReceiveConnectionTimeout (1)	[setTransmitRateLimit (1)](#settransmitratelimit-1)
-1. setUDPReceiveTimeout (1)[setTransmitRateLimit (1)](#settransmitratelimit-1)
+1. [setKeepAliveTimeout (1)](#setkeepalivetimeout-1)
+1. [disableKeepAlive (0)](#disablekeepalive-0)
+1. [setInitialAssumedRTT (1)](#setinitialassumedrtt-1)
+1. [setMaximumRTO (1)](#setmaximumrto-1)
+1. [setMinimumRTO (1)](#setminimumrto-1)
+1. [setRTOFactor (1)](#setrtofactor-1)
+1. [setRTOConstant (1](#setrtoconstant-1)
+1. [disableRetransmitCountFactorInRTO (0)](#disableretransmitcountfactorinrto-0)
+1. [setMaximumWindowSize (1)](#setsacktransmittimeout-1)
+1. [setSAckTransmitTimeout (1)](#settransmitratelimit-1)
+1. [setConnectTimeout (1)](#setconnecttimeout-1)
+1. [setUDPReceiveConnectionTimeout (1)](#setudpreceiveconnectiontimeout-1)
+1. [setUDPReceiveTimeout (1)](#setudpreceivetimeout-1)
 
 ### API METHODS FOR GENERAL UTILITIES
 
