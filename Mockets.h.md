@@ -40,9 +40,9 @@
 1. [setConnectionLingerTime (1)](#setconnectionlingertime-1)
 1. [getConnectionLingerTime (0)](#getconnectionlingertime-0)
 1. [getMTU (0)](#getmtu-0)
-1. [getMaximumMTU (0)](#gsend-10)
-1. [activateBandwidthEstimation (1)](#gsend-10)
-1. [activateCongestionControl (0)](#gsend-10)
+1. [getMaximumMTU (0)](#getmaximummtu-0)
+1. [activateBandwidthEstimation (1)](#activatebandwidthestimation-1)
+1. [activateCongestionControl (0)](#activatecongestioncontrol-0)
 1. [debugStateCapture (0)](#gsend-10)
 1. [useTwoWayHandshake (0)](#gsend-10)
 1. [setTransmitRateLimit (1)[gsend (10)](#gsend-10)
@@ -617,3 +617,44 @@ Activates congestion control.
 **Note:**
 Must be called after connect().
 
+### debugStateCapture (0)
+***
+**Return type:** none
+
+**Parameters:** 
+* none
+
+**Description:**
+Used to activate debugging of the state capture during Mockets migration. This will disable sending of messages with odd sequence number in order to perform a migration with messages in the queues.
+
+### useTwoWayHandshake (0)
+***
+**Return type:** none
+
+**Parameters:** 
+* none
+
+**Description:**
+Activates two-way handshake instead of default four-way handshake.
+
+### setTransmitRateLimit (1)
+***
+**Return type:** int 0 Success, <0 Error code.
+
+**Parameters:** 
+* uint32 ui32TransmitRateLimit Outgoing Bandwidth limit.
+
+**Description:**
+Set a bandwidth limit on the outgoing flow of data. ui32TransmitRateLimit is specified in bytes per second. A value of 0 indicates no limit
+
+### setTransmitRateLimit (1)
+***
+**Return type:** int 0 Success, <0 Error code.
+
+**Parameters:** 
+* uint32 ui32TransmitRateLimit Outgoing Bandwidth limit.
+
+**Description:**
+Set a bandwidth limit on the outgoing flow of data. ui32TransmitRateLimit is specified in bytes per second. A value of 0 indicates no limit
+
+**Note:**
