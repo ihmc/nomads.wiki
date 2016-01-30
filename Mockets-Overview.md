@@ -1,7 +1,7 @@
 This page will provide documentation about the Mockets transport protocol component of the Agile Computing Middleware.
 
 ## Content:
-* Use examples
+* Examples
 * [Mockets API](https://github.com/ihmc/nomads/wiki/Mockets-API)
 * [Messages Description](https://github.com/ihmc/nomads/wiki/Messages-Description#messages-description)
 
