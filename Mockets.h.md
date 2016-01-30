@@ -808,3 +808,34 @@ Low level socket timeout after connection is open.
 
 **Note:**
 After connection is open.
+
+### readConfigFile (1)
+***
+**Return type:** int 0 Success, <0 Error code.
+
+**Parameters:** 
+* const char *pszConfigFile Path to the configuration file.
+
+**Description:**
+Different configuration files are defined for different type of networks. The application can call readConfigFile() and pass in the path to the configuration file that should be loaded.
+
+### resetTransmissionCounters (0)
+***
+**Return type:** none
+
+**Parameters:** 
+* none
+
+**Description:**
+When the behavior of a node is to be connected for some time, then disconnected for some time and then connected again and so on, the application may wish to reset the transmission counters upon reconnection so the communication won't suffer from the period of unreachability.
+The values reset with this function are estimated RTT and the transmit count and transmit timeout of the packets waiting for transmission in the unacknowledged packet queue.
+
+### enableTransmitLogging (1)
+***
+**Return type:** none
+
+**Parameters:** 
+* bool bEnableXMitLogging True for packet transmit logging.
+
+**Description:**
+Enable or disable the packet transmit log. 
