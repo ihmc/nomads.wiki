@@ -1,12 +1,12 @@
 # ServerMocket.h	
-1. [setDefaultRetryTimeout (1)](#setdefaultretrytimeout-1)
-1. ServerMocket (3)	
-1. listen (1)	
-1. listen (2)
-1. accept (1)	
-1. close (0)	
-1. setIdentifier (1)	
-1. getIdentifier (0)
+
+1. [ServerMocket (3)](#servermocket-3)	
+1. [listen (1)](#listen-1)
+1. [listen (2)](#listen-2)
+1. [accept (1)](#accept-1)
+1. [close (0)](#close-0)
+1. [setIdentifier (1)](https://github.com/ihmc/nomads/wiki/Mockets.h#setidentifier1)
+1. [getIdentifier (0)](https://github.com/ihmc/nomads/wiki/Mockets.h#getidentifier-0)
 
 
 # API Interface Presentation
