@@ -66,8 +66,8 @@ Close the Mocket conection.
 
 ### void setIdentifier (1)
 ***
-See Mocket.h.
+See [Mocket.h](https://github.com/ihmc/nomads/wiki/Mockets.h#setidentifier1)
 
 ### getIdentifier (0)
 ***
-See Mocket.h.
+See [Mocket.h](https://github.com/ihmc/nomads/wiki/Mockets.h#getidentifier-0)
