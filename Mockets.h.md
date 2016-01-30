@@ -65,9 +65,9 @@
 
 ### API METHODS FOR GENERAL UTILITIES
 
-1. readConfigFile (1)
-1. resetTransmissionCounters (0)
-1. enableTransmitLogging (1)
+1. [readConfigFile (1)](#readconfigfile-1)
+1. [resetTransmissionCounters (0)](#resettransmissioncounters-0)
+1. [enableTransmitLogging (1)](#enabletransmitlogging-1)
 
 
 # API Interface Presentation
