@@ -3,9 +3,8 @@ Depending on the transport adaptors that are enabled, it may be necessary to als
 - `aci/conf/disService.properties` contains all the possible [configuration parameters for DisService](https://github.com/ihmc/nomads/wiki/DisService-Configuration) and their description.
 - `mockets/conf/mocketsdefault.conf` contains all the possible [configuration parameters for Mockets](https://github.com/ihmc/nomads/wiki/Mockets-Configuration) and their description.
 
-## Further steps to configure DSPro
-- configure extra metadata attributes (an example of this file can be found at `aci/conf/dspro.metadata.extraattributes.xml`)
-- configure the values that each metadata attribute can assume (an example of this file can be found at `dspro.metadata.extravalues.xml`)
+Moreover DSPro allows the customization of the message metadata. While DSPro defines a set of default attributes that are also used internally, DSPro allows its users to extend the metadata to include new attributes along with the values that they may assume (values are optional). An example of configuration file that defines new attributes can be found at 
+`aci/conf/dspro.metadata.extraattributes.xml`, while an example of configuration file that defines the new attributes' values can be found at `dspro.metadata.extravalues.xml`
 
 ## Configuration Properties
 - `aci.dspro.nodename`
