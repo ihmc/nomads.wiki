@@ -103,3 +103,22 @@ For instance the policy that follows says that if the _Affiliation_ property is 
                     <Rank>9.3</Rank>
             </Match>
     </RankerPolicy>
+NB: the name of the property is case-sensitive, as it is the name of the XML elements. The name of the values are not case-sensitive.
+
+### Scheduler Properties
+- `aci.dspro.scheduler.enforceTiming`: if set on true the messages that matched, and that are therefore to be scheduled for pre-staging, will be transmitted by expected time of use by the recipients instead of being transmitted by increasing value of priority rank.
+- `aci.dspro.scheduler.preStagingSession.messages.threashold`: the minimum value of priority rank that a message must be assigned in order to be pre-staged.
+### Node Path Properties
+- `aci.dspro.nodePath.setFirstWaypoint`
+- `aci.dspro.nodePath.current`
+- `aci.dspro.nodePath.pszPathID`
+- `aci.dspro.nodePath.pathType`
+- `aci.dspro.nodePath.probability`
+- `aci.dspro.nodePath.waypoint.WAY_POINT_NUMBER`
+- `aci.dspro.nodePath.waypoint.WAY_POINT_NUMBER.type`
+- `aci.dspro.nodePath.waypoint.WAY_POINT_NUMBER.latitude`
+- `aci.dspro.nodePath.waypoint.WAY_POINT_NUMBER.longitude`
+- `aci.dspro.nodePath.waypoint.WAY_POINT_NUMBER.altitude`
+- `aci.dspro.nodePath.waypoint.WAY_POINT_NUMBER.location`
+- `aci.dspro.nodePath.waypoint.WAY_POINT_NUMBER.note`
+- `aci.dspro.nodePath.waypoint.WAY_POINT_NUMBER.timestamp`
