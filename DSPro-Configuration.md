@@ -35,12 +35,14 @@ Depending on the transport adaptors that are enabled, it may be necessary to als
 ### Communication Adaptors Properties
 #### DisService Communication Adaptor Properties
 - `aci.dspro.adaptor.disservice.enable`: it enables the DisService adaptor. DSPro will instantiate DisService.
+
 #### Mockets Communication Adaptor Properties
 - `aci.dspro.adaptor.mockets.enable`: it enables the Mockets adaptor. DSPro will instantiate a MocketServer
 - `aci.dspro.mockets.conf`: it instructs DSPro where to find the file containing the mockets configuration parameters.
 - `aci.dspro.mockets.netIFs`: it specifies what of the available network interfaces should be allowed to accept mocket connections.
 - `aci.dspro.adaptor.mockets.port`: the port the MocketServer must listen
 - `aci.dspro.adaptor.mockets.peer.addr`: a list of comma-separated IP addressed of the peer nodes the node should connect to via mockets. Only one of the two ends is required to specify this parameter.
+
 #### TCP Communication Adaptor Properties
 - `aci.dspro.adaptor.tcp.enable`: it enables the TCP adaptor. DSPro will instantiate a server TCP socket.
 - `aci.dspro.tcp.netIFs`: it specifies what of the available network interfaces should be allowed to accept TCP connections.
