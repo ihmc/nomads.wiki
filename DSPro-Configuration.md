@@ -89,17 +89,17 @@ Currently the only type of function that is supported is a static mapping betwee
 
 For instance the policy that follows says that if the _Affiliation_ property is set to _Friendly_, the rank outputted by this policy should be _5.0_, while if the value is set to Hostile, the outputted rank should be _9.3_:
 
-```<?xml version="1.0"?>
-<RankerPolicy>
-        <Type>Static</Type>
-        <Attribute>Affiliation</Attribute>
-        <Weight>5.3</Weight>
-        <Match>
-                <Value>Friendly</Value>
-                <Rank>5.0</Rank>
-        </Match>
-        <Match>
-                <Value>Hostile</Value>
-                <Rank>9.3</Rank>
-        </Match>
-</RankerPolicy>```
+    <?xml version="1.0"?>
+    <RankerPolicy>
+            <Type>Static</Type>
+            <Attribute>Affiliation</Attribute>
+            <Weight>5.3</Weight>
+            <Match>
+                    <Value>Friendly</Value>
+                    <Rank>5.0</Rank>
+            </Match>
+            <Match>
+                    <Value>Hostile</Value>
+                    <Rank>9.3</Rank>
+            </Match>
+    </RankerPolicy>
