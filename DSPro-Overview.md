@@ -4,7 +4,7 @@ The Proactive Dissemination Service (DSPro) extends the capabilities of [DisServ
 DSPro has been developed and tested on Microsoft Windows, Linux and MacOSX, and it is likely to work on other flavors of Unix. DSPro has also been ported on Android. Support is currently provided for Android 2.2 and newer versions.
 
 
-DSPro is written in C++, it operates at the application layer, and therefore it does not rely on any particular driver/libraries. DSPro also offers a Java API that is available through proxies that communicate to DSPro via TCP Sockets. By default DisService proxy clients and server communicate on port 56487. A different port can be specified in the [DisService configuration](https://github.com/ihmc/nomads/wiki/DisService-Configuration) file.
+DSPro is written in C++, it operates at the application layer, and therefore it does not rely on any particular driver/libraries. DSPro also offers a Java API that is available through proxies that communicate to DSPro via TCP Sockets. By default DisService proxy clients and server communicate on port 56487. A different port can be specified in the [DSPro configuration](https://github.com/ihmc/nomads/wiki/DSPro-Configuration) file.
 
 # Project Structure
 The following list describes the main directories and content of the DSPro Project.
