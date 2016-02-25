@@ -110,6 +110,7 @@ NB: the name of the property is case-sensitive, as it is the name of the XML ele
 ### Scheduler Properties
 - `aci.dspro.scheduler.enforceTiming`: if set on true the messages that matched, and that are therefore to be scheduled for pre-staging, will be transmitted by expected time of use by the recipients instead of being transmitted by increasing value of priority rank.
 - `aci.dspro.scheduler.preStagingSession.messages.threashold`: the minimum value of priority rank that a message must be assigned in order to be pre-staged.
+
 ### Node Path Properties
 - `aci.dspro.nodePath.setFirstWaypoint`
 - `aci.dspro.nodePath.current`
