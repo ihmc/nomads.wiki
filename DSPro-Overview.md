@@ -1,0 +1,7 @@
+DSPro extends the capabilities of [DisService](https://github.com/ihmc/nomads/wiki/DisService-Overview) by efficiently and proactively disseminating information to the edge nodes by means of replication and forwarding policies. The proactive behavior is the result of the integration of policies and a distributed learning algorithm that takes into account the history of previously requested information, along with the characteristics of the target nodes and the mission. As new information becomes available, DSPro matches it against the mission profile and pushes relevant information to the edge nodes. Information that is selected to be pushed is sorted based on the predicted time to use as well as the confidence value of the prediction.
+
+
+DSPro has been developed and tested on Windows, Linux and MacOSX, and it is likely to work on other flavors of Unix. DSPro has also been ported on Android. Support is currently provided for Android 2.2 and newer versions.
+
+
+DSPro is written in C++, it operates at the application layer, and therefore it does not rely on any particular driver/libraries. DSPro also offers a Java API that is available through proxies that communicate to DSPro via TCP Sockets.
