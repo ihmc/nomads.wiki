@@ -14,12 +14,11 @@ Depending on the transport adaptors that are enabled, it may be necessary to als
 - `aci.dspro.instrument`: instruct dspro to instrument the code. DSPro execution may incur in slower performance if instrumentations are enabled.
 
 #### Local Node Context Properties
-- aci.dspro.localNodeContext.pszTeamID: the ID of the team the peer node, and the users connected to it belongs to.
-- aci.dspro.localNodeContext.pszMissionID: the ID of the mission the peer node, and the users connected to it are taking part to.
-- aci.dspro.localNodeContext.pszRole:
-- aci.dspro.localNodeContext.usefulDistance: the maximum distance between a metadata’s bounding box and the path for which a message is considered relevant.
-- aci.dspro.localNodeContext.usefulDistanceByType: the maximum distance (in meters) between a metadata’s bounding box and the path for which a message is considered relevant.
-- aci.dspro.localNodeContext.usefulDistanceByType: the maximum distance (in meters) between a metadata’s bounding box and the path for which a message is considered relevant. This value of useful distance only applies to the specified metadata. The format of the value of the property is as follows: `aci.dspro.localNodeContext.usefulDistanceByType=MIMEType1,UsefulDistance1;MIMEType2,UsefulDistance2` For example: `aci.dspro.localNodeContext.usefulDistanceByType=x-dspro/x-soi-track,30000;image/jpeg,50000`
+- `aci.dspro.localNodeContext.pszTeamID`: the ID of the team the peer node, and the users connected to it belongs to.
+- `aci.dspro.localNodeContext.pszMissionID`: the ID of the mission the peer node, and the users connected to it are taking part to.
+- `aci.dspro.localNodeContext.pszRole`:
+- `aci.dspro.localNodeContext.usefulDistance`: the maximum distance between a metadata’s bounding box and the path for which a message is considered relevant.
+- `aci.dspro.localNodeContext.usefulDistanceByType`: the maximum distance (in meters) between a metadata’s bounding box and the path for which a message is considered relevant. This value of useful distance only applies to the specified metadata. The format of the value of the property is as follows: `aci.dspro.localNodeContext.usefulDistanceByType=MIMEType1,UsefulDistance1;MIMEType2,UsefulDistance2` For example: `aci.dspro.localNodeContext.usefulDistanceByType=x-dspro/x-soi-track,30000;image/jpeg,50000`
 - `aci.dspro.localNodeContext.mathcmakingQualifiers`
 - `aci.dspro.localNodeContext.policies`: the paths (separated by commas) of the XML files describing the custom policies to be used to compute the matchmaking for the peer. (Refer to the Custom Matchmaking Properties section for the format of the custom policies).
 
@@ -90,17 +89,17 @@ Currently the only type of function that is supported is a static mapping betwee
 
 For instance the policy that follows says that if the _Affiliation_ property is set to _Friendly_, the rank outputted by this policy should be _5.0_, while if the value is set to Hostile, the outputted rank should be _9.3_:
 
-> <?xml version="1.0"?>
-> <RankerPolicy>
->         <Type>Static</Type>
->         <Attribute>Affiliation</Attribute>
->         <Weight>5.3</Weight>
->         <Match>
->                 <Value>Friendly</Value>
->                 <Rank>5.0</Rank>
->         </Match>
->         <Match>
->                 <Value>Hostile</Value>
->                 <Rank>9.3</Rank>
->         </Match>
-> </RankerPolicy>
+```<?xml version="1.0"?>
+<RankerPolicy>
+        <Type>Static</Type>
+        <Attribute>Affiliation</Attribute>
+        <Weight>5.3</Weight>
+        <Match>
+                <Value>Friendly</Value>
+                <Rank>5.0</Rank>
+        </Match>
+        <Match>
+                <Value>Hostile</Value>
+                <Rank>9.3</Rank>
+        </Match>
+</RankerPolicy>```
