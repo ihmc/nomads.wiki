@@ -2,11 +2,11 @@ Every message being added to DSPro needs to have a metadata that describes its c
 
 - `Application_Metadata`: an application-defined metadata that can be embedded in the DSPro metadata. The application metadata is opaque for DSPro, however, because the DSPro metadata is expressed in XML, the application metadata should not contain symbols that are included in the XML language.  It is therefore recommended that the application metadata is encoded (for instance using a base 64 encoding) to some appropriate format.
 - `Application_Metadata_Format`: it should contain the necessary information to allow the applications to correctly decode and parse the application metadata.
-- `Message_ID`: the DSPro ID that identifies the metadata message within DSPro.
+- `_Message_ID_`: the DSPro ID that identifies the metadata message within DSPro.
 - `Refers_To`: the DSPro ID of the data message that the metadata describes. If set to , it means that the metadata is also the data.
-- `Referred_Data_Object_Id`: a publishing-application-defined identifier for the object.
-- `Referred_Data_Instance_Id`: a publishing-application-defined identifier for the object's instance.
-- `Prev_Msg_ID`: the DSPro ID of the metadata message that was pushed to the node prior to the metadata being notified.
+- `_Referred_Data_Object_Id_`: a publishing-application-defined identifier for the object.
+- `_Referred_Data_Instance_Id_`: a publishing-application-defined identifier for the object's instance.
+- `_Prev_Msg_ID_`: the DSPro ID of the metadata message that was pushed to the node prior to the metadata being notified.
 - `Node_Type`: the type of the node.
 - `Data_Content`: a description of the content of the data.
 - `Classification`: the classification of the data (top secret, secret, confidential, ...)
@@ -16,7 +16,7 @@ Every message being added to DSPro needs to have a metadata that describes its c
 - `Left_Upper_Longitude`:
 - `Right_Lower_Longitude`:
 - `Description`:
-- `Pedigree`: the list of nodes the metadata traversed before reached the current node.
+- `_Pedigree_`: the list of nodes the metadata traversed before reached the current node.
 - `Importance`: a publishing-application-defined value of importance for the data message. It ranges from 1 to 5.
 - `Location`: descriptive information on the location where the data message was generated.
 - `Receiver_Time_Stamp`: the time when the current node received the metadata message.
