@@ -2,11 +2,11 @@ GruMP protocol and the Group Manager
 
 ## Network Interfaces
 Configurable through the GroupManager configuration file `grpMgr.properties` (under `aci/conf`). The GroupManager requires to specify all the network interfaces that the component will use for the service discovery process. 
-In order to complete this step, it is necessary to edit the property `aci.groupmanager.netIFs`. Each space-separated network interface can be specified with its current IP address. For each interface that is listed, it is required to add a `/` character, followed by the advertisement mode, to be chosen among the following ones:
+In order to complete this step, it is necessary to edit the property `aci.groupmanager.netIFs`. Each space-separated network interface can be specified with its current IP address. The syntax is the following:
 
-`# Syntax: IP_ADDR/ADVERTISEMENT_MODE`
+``# Syntax: IP_ADDR/ADVERTISEMENT_MODE``
 
-`# Currently these advertisement modes are supported:`
+For each interface that is listed, it is required to add a `/` character, followed by the advertisement mode, to be chosen among the following ones:
 
 `UDP_BROADCAST`
 `UDP_MULTICAST`
