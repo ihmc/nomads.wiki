@@ -19,3 +19,13 @@ Example:
 `aci.groupmanager.netIFs=10.2.8.15/UDP_MULTICAST_NORELAY 192.168.250.2/UDP_MULTICAST`
 
 Configures two interfaces, one (10.2.8.15) in UDP_MULTICAST_NORELAY advertisement mode and the other one (192.168.250.2) in UDP_MULTICAST advertisement mode.
+
+## Debugging
+
+Sometimes, when running GroupManager from the JNI Wrapper it is useful to analyse core dumps. To do this, enable core dumping in the JVM before running the GroupManager JNI with:
+
+`ulimit -c unlimited`
+
+Then, whenever a dump is produced (in this example, the file `core`) feed it to gdb along with the `libgrpmgrjavawrapper.so` (present in `aci/bin`) to see the stacktrace and other useful debug informations:
+
+`sudo gdb -c core libgrpmgrjavawrapper.so `
