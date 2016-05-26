@@ -6,6 +6,8 @@ DSPro has been developed and tested on Microsoft Windows, Linux and MacOSX, and 
 
 DSPro is written in C++, it operates at the application layer, and therefore it does not rely on any particular driver/libraries. DSPro also offers a Java API that is available through proxies that communicate to DSPro via TCP Sockets. By default DisService proxy clients and server communicate on port 56487. A different port can be specified in the [DSPro configuration](https://github.com/ihmc/nomads/wiki/DSPro-Configuration) file.
 
+More information on DSPro can be found in this wiki, or in the [manual](https://ihmc40-my.sharepoint.com/personal/gbenincasa_ihmc_us/_layouts/15/guestaccess.aspx?guestaccesstoken=PkgVNy0gWblTRu98o2bKwZyf0DokD4nhoPdz5pPjs%2bQ%3d&docid=08624ac14879c4b7c8346b72e480abbad)
+
 # Project Structure
 The following list describes the main directories and content of the DSPro Project.
 * `aci/cpp/dspro2` - Source files of the DSPro Project
