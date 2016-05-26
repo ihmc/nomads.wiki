@@ -12,6 +12,8 @@ The primary components available as part of this project include:
 
 * [DisService](https://github.com/ihmc/nomads/wiki/DisService-Overview) - a Peer-to-Peer Dissemination Service that supports disruption tolerance, reliable group communication (much like reliable multicast), and a number of other features.
 
+* [DSPro](https://github.com/ihmc/nomads/wiki/DSPro-Overview) - the Dissemination Service - Proactive extends DisService by proactively selecting and disseminating the information that is deemed relevant for the other nodes in the network.
+
 * [NetProxy](https://github.com/ihmc/nomads/wiki/NetProxy-Overview) - a transparent Network Proxy that remaps protocols (primarily TCP, but potentially other protocols as well) to other protocols such as Mockets and DisService. NetProxy can also support IP over non IP radios and networks.
 
 The Project also includes a number of utility classes that are used by the four projects listed above. The util library may be used independently, and provides a number of cross-platform classes to handle common requirements such as threads, synchronization, data structures, network communications, etc.
