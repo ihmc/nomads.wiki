@@ -54,7 +54,7 @@ Moreover DSPro allows the customization of the message metadata. While DSPro def
 
 ### Ranker Weight Properties
 The priority rank assigned to a metadata for a certain node is computed as the weighted average of eight different default ranks computed as functions of the parameters that follow:
- -distance of the area of relevance of a message from the current location and the future path of the node (coordinate rank)
+- distance of the area of relevance of a message from the current location and the future path of the node (coordinate rank)
 - time when the message will become of relevance for the node (time rank)
 - time when the message will become obsolete (expiration rank)
 - value of importance that the published of the message assigned to it (importance rank)
