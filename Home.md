@@ -1,4 +1,3 @@
-[TOC]
 # NOMADS Project Wiki Page
 
 Welcome to the Wiki Page for the NOMADS Project. This project repository contains a number of components that are part of the Agile Computing Middleware that have been released under the GNU Public License Version 3.0 (GPL v3).
