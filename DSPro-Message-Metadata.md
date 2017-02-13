@@ -19,7 +19,7 @@ Every message being added to DSPro needs to have a metadata that describes its c
 - `Pedigree`: the list of nodes the metadata traversed before reached the current node. _This field is set by DSPro_.
 - `Importance`: a publishing-application-defined value of importance for the data message. It ranges from 1 to 5.
 - `Location`: descriptive information on the location where the data message was generated.
-- `Receiver_Time_Stamp`: the time when the current node received the metadata message.
+- `Receiver_Time_Stamp`: the time when the current node received the metadata message. _This field is set by DSPro_
 - `Source`: the node ID of the node generating the message. _This field is set by DSPro_.
 - `Source_Time_Stamp`: the time when the source node generated the metadata message. _This field is set by DSPro_.
 - `Expiration_Time`: the time before which the data message is considered relevant.
