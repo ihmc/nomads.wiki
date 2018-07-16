@@ -11,15 +11,17 @@ Every message being added to DSPro needs to have a metadata that describes its c
 - `Data_Content`: a description of the content of the data.
 - `Classification`: the classification of the data (top secret, secret, confidential, ...)
 - `Data_Format`: the [MIME type](https://en.wikipedia.org/wiki/Media_type) of the data message.
-- `Left_Upper_Latitude`:
-- `Right_Lower_Latitude`:
-- `Left_Upper_Longitude`:
-- `Right_Lower_Longitude`:
-- `Description`:
+- `Left_Upper_Latitude`: Left upper latitude of the area for which the IO is relevant
+- `Right_Lower_Latitude`: Left upper longitude of the area for which the IO is relevant
+- `Left_Upper_Longitude`: Right upper latitude of the area for which the IO is relevant
+- `Right_Lower_Longitude`: Right upper longitude of the area for which the IO is relevant
 - `Pedigree`: the list of nodes the metadata traversed before reached the current node. _This field is set by DSPro_.
 - `Importance`: a publishing-application-defined value of importance for the data message. It ranges from 1 to 5.
 - `Location`: descriptive information on the location where the data message was generated.
 - `Receiver_Time_Stamp`: the time when the current node received the metadata message. _This field is set by DSPro_
+- `Source_Realiability`: Reliability at the source of the IO (1-10)
+- `Node_Type`: Usually contains the military standard code
+- `ComputedVOI`: The VoI of the IO that was computed for the metadata (in the peerNodeId1,Voi1;peerNodeId2,Voi2 format). _This field is set by DSPro_.
 - `Source`: the node ID of the node generating the message. _This field is set by DSPro_.
 - `Source_Time_Stamp`: the time when the source node generated the metadata message. _This field is set by DSPro_.
 - `Expiration_Time`: the time before which the data message is considered relevant.
