@@ -30,3 +30,4 @@ Every message being added to DSPro needs to have a metadata that describes its c
 - `Target_Role`: The role for which the IO is relevant.
 - `Target_Team`: The id of the team for which the IO is relevant.
 - `Relevant_Mission`: The mission for which the IO is relevant.
+- `Data_Content`: It is usually set to the filename or callsign of the published IO.
