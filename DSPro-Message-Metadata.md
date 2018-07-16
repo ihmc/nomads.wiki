@@ -26,6 +26,7 @@ Every message being added to DSPro needs to have a metadata that describes its c
 - `Source_Time_Stamp`: the time when the source node generated the metadata message. _This field is set by DSPro_.
 - `Expiration_Time`: the time before which the data message is considered relevant.
 - `Relevant_Missions`: the mission for which the data message is considered relevant.
-- `Target_ID`:
-- `Target_Role`:
-- `Target_Team`:
+- `Target_ID`: The Id (node id, user id, ...) for whom the IO is relevant.
+- `Target_Role`: The role for which the IO is relevant.
+- `Target_Team`: The id of the team for which the IO is relevant.
+- `Relevant_Mission`: The mission for which the IO is relevant.
