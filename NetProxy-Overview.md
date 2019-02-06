@@ -87,11 +87,9 @@ Instructions on how to build the library are available in the README.md file in 
 For the purpose of compiling NetProxy, library installation (> make install step) is not required.
 To configure and build the Protobuf libraries, we suggest to run the following commands from _externals/protobuf/protobuf-3.1.0/sources/_
 
-`./configure --disable-shared "CFLAGS=-fPIC" "CXXFLAGS=-fPIC"`
-
-`cd src`
-
-`make`
+    ./configure --disable-shared "CFLAGS=-fPIC" "CXXFLAGS=-fPIC"
+    cd src
+    make
 
 The steps above permit to generate three static libraries (libprotobuf.a, libprotobuf-lita.a, and libprotoc.a) that will be located in the _externals/protobuf/protobuf-3.1.0/sources/src/.libs/_ directory.
 To compile NetProxy without installing them, copy those files in the directory _externals/protobuf/protobuf-3.1.0/**linux-version**/lib/_, where **linux-version** depends on the architecture of your machine and the compiler version used.
@@ -114,7 +112,7 @@ If that command is not available on your system but you still want to use the sc
 ### Installation and configuration of the TAP interface using the script
 The name of the installation script is _configureNetProxy.sh_. It needs to be run as root (for instance, using the "sudo" or the "su -" command). The correct usage is as follows:
 
-./configureNetProxy.sh -IPAddr \<IP\_ADDR\> [-subnetmask \<SUBNET\_MASK\>] [-user \<USER\_NAME\>]
+    ./configureNetProxy.sh -IPAddr \<IP\_ADDR\> [-subnetmask \<SUBNET\_MASK\>] [-user \<USER\_NAME\>]
 
 where:
 * IP\_ADDR is the IP address of the virtual TAP interface you will use to intercept traffic with NetProxy on the local machine;
