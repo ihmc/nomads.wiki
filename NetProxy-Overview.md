@@ -52,6 +52,22 @@ To begin compilation, open a terminal and change your current directory to your/
 Part of NetProxy's dependencies are pre-compiled and available under the _externals_ directory and its subdirectories.
 Due to the large file size, this repository only include the source code of the OpenSSL and Protobuf libraries, which need to be compiled in order to build the NetProxy executable.
 
+To build the required libraries from their source code, the following tools are needed:
+* autoconf
+* automake
+* libtool
+* curl (used to download gmock)
+* make
+* g++
+* unzip
+
+On Ubuntu, you can install them with:
+
+    $ sudo apt-get install autoconf automake libtool curl make g++ unzip
+
+On other platforms, please use the corresponding package managing tool to
+install them before proceeding.
+
 #### Suggestions on building the OpenSSL Library
 The source code for OpenSSL 1.0.2h can be found at the path _externals/openssl/1.0.2h/sources/_.
 Instructions on how to build the library are available in the INSTALL file in that same directory.
