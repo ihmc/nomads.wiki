@@ -34,16 +34,49 @@ The following list describes the main directories and content of the ACM NetProx
 
 
 # Compilation
-To compile NetProxy under Windows operating systems it is possible to open the NetProxy solution file using Microsoft Visual Studio and compile the application from there. Alternatively, it should be possible to compile NetProxy using the Cygwin environment under Windows and one of the makefile located in the aci/cpp/netProxy/linux folder. We have never tested this possibility.
+## Windows OS
+To compile NetProxy under Windows operating systems, it is possible to open the NetProxy solution file using Microsoft Visual Studio 2017 and compile the application from there. Alternatively, it should be possible to compile NetProxy using the Cygwin environment under Windows and one of the makefile located in the aci/cpp/netProxy/linux folder. We have never tested this possibility.
 
+### Note on third-party Libraries
+All necessary pre-compiled libraries are available in the _externals-win_ directory and its subdirectories.
+
+
+## Linux OS
 To compile NetProxy under Linux operating systems, the gcc compiler and the make and configure commands need to be installed on your system. The folder aci/cpp/netProxy/linux contains the necessary Makefiles:
-* Makefile, to build the debug version of NetProxy for 32 bit Linux distributions;
-* Makefile64, to build the debug version of NetProxy for 64 bit Linux distributions;
-* Makefile-opt, to build the release version (-O2 and other optimization options are given to gcc) of NetProxy for 32 bit Linux distributions;
-* Makefile64-opt, to build the release version (-O2 and other optimization options are given to gcc) of NetProxy for 64 bit Linux distributions.
+* Makefile, to build the debug version of NetProxy for x86/x64 Linux distributions;
+* Makefile-opt, to build the release version (-O2 and other optimization options are given to gcc) of NetProxy for x86/x64 Linux distributions.
 
-In order to launch compilation, open a terminal and change your current directory to your/path/to/aci/cpp/netProxy/linux. From there, type and execute the command "make -f MAKEFILE", where MAKEFILE is one of the Makefiles described above.
+To begin compilation, open a terminal and change your current directory to your/path/to/aci/cpp/netProxy/linux. From there, type and execute the command "make -f MAKEFILE", where MAKEFILE is one of the Makefiles described above.
 
+### Note on third-party libraries
+Part of NetProxy's dependencies are pre-compiled and available under the _externals_ directory and its subdirectories.
+Due to the large file size, this repository only include the source code of the OpenSSL and Protobuf libraries, which need to be compiled in order to build the NetProxy executable.
+
+#### Suggestions on building the OpenSSL Library
+The source code for OpenSSL 1.0.2h can be found at the path _externals/openssl/1.0.2h/sources/_.
+Instructions on how to build the library are available in the INSTALL file in that same directory.
+For the purpose of compiling NetProxy, library installation (> make install step) is not required.
+To configure and build the OpenSSL libraries, we suggest to run the following commands from _externals/openssl/1.0.2h/sources/_:
+
+`./config no-shared -fPIC`
+`make-depend`
+`make`
+
+The steps above permit to generate two static libraries (libcrypto.a and libssl.a) that will be located in the root of the directory containing the OpenSSL source code.
+To compile NetProxy without installing them, copy those files in the directory _externals/openssl/1.0.2h/<linux-version>/lib/_, where Linux-version depends on the architecture of your machine and the compiler version used.
+
+#### Suggestions on building the Protobuf Library
+The source code for Protobuf 3.1.0 can be found at the path _externals/protobuf/protobuf-3.1.0/sources/_.
+Instructions on how to build the library are available in the README.md file in the _src/_ subdirectory.
+For the purpose of compiling NetProxy, library installation (> make install step) is not required.
+To configure and build the Protobuf libraries, we suggest to run the following commands from _externals/protobuf/protobuf-3.1.0/sources/_
+
+`./configure --disable-shared "CFLAGS=-fPIC" "CXXFLAGS=-fPIC"`
+`cd src`
+`make`
+
+The steps above permit to generate three static libraries (libprotobuf.a, libprotobuf-lita.a, and libprotoc.a) that will be located in the _externals/protobuf/protobuf-3.1.0/sources/src/.libs/_ directory.
+To compile NetProxy without installing them, copy those files in the directory _externals/protobuf/protobuf-3.1.0/<linux-version>/lib/_, where Linux-version depends on the architecture of your machine and the compiler version used.
 
 # Installation
 Installation of NetProxy once the executable has been compiled consists in installing and configuring the TUN/TAP virtual network interface. Note that the following steps are only necessary to use NetProxy in Host mode, as Gateway mode does not require the support of a virtual network interface.
