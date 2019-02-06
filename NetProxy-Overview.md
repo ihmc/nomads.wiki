@@ -59,7 +59,9 @@ For the purpose of compiling NetProxy, library installation (> make install step
 To configure and build the OpenSSL libraries, we suggest to run the following commands from _externals/openssl/1.0.2h/sources/_:
 
 `./config no-shared -fPIC`
+
 `make-depend`
+
 `make`
 
 The steps above permit to generate two static libraries (libcrypto.a and libssl.a) that will be located in the root of the directory containing the OpenSSL source code.
@@ -72,7 +74,9 @@ For the purpose of compiling NetProxy, library installation (> make install step
 To configure and build the Protobuf libraries, we suggest to run the following commands from _externals/protobuf/protobuf-3.1.0/sources/_
 
 `./configure --disable-shared "CFLAGS=-fPIC" "CXXFLAGS=-fPIC"`
+
 `cd src`
+
 `make`
 
 The steps above permit to generate three static libraries (libprotobuf.a, libprotobuf-lita.a, and libprotoc.a) that will be located in the _externals/protobuf/protobuf-3.1.0/sources/src/.libs/_ directory.
