@@ -60,7 +60,7 @@ To configure and build the OpenSSL libraries, we suggest to run the following co
 
 `./config no-shared -fPIC`
 
-`make-depend`
+`make depend`
 
 `make`
 
