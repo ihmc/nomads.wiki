@@ -63,7 +63,7 @@ To build the required libraries from their source code, the following tools are 
 
 On Ubuntu, you can install them with:
 
-    $ sudo apt-get install autoconf automake libtool curl make g++ unzip
+    sudo apt-get install autoconf automake libtool curl make g++ unzip
 
 On other platforms, please use the corresponding package managing tool to
 install them before proceeding.
@@ -74,11 +74,9 @@ Instructions on how to build the library are available in the INSTALL file in th
 For the purpose of compiling NetProxy, library installation (the _make install_ step) is not required.
 To configure and build the OpenSSL libraries, we suggest to run the following commands from _externals/openssl/1.0.2h/sources/_:
 
-`./config no-shared -fPIC`
-
-`make depend`
-
-`make`
+    ./config no-shared -fPIC
+    make depend
+    make
 
 The steps above permit to generate two static libraries (libcrypto.a and libssl.a) that will be located in the root of the directory containing the OpenSSL source code.
 To compile NetProxy without installing them, copy those files in the directory _externals/openssl/1.0.2h/**linux-version**/lib/_, where **linux-version** depends on the architecture of your machine and the compiler version used.
