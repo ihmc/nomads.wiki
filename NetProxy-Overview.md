@@ -55,7 +55,7 @@ Due to the large file size, this repository only include the source code of the 
 #### Suggestions on building the OpenSSL Library
 The source code for OpenSSL 1.0.2h can be found at the path _externals/openssl/1.0.2h/sources/_.
 Instructions on how to build the library are available in the INSTALL file in that same directory.
-For the purpose of compiling NetProxy, library installation (> make install step) is not required.
+For the purpose of compiling NetProxy, library installation (the _make install_ step) is not required.
 To configure and build the OpenSSL libraries, we suggest to run the following commands from _externals/openssl/1.0.2h/sources/_:
 
 `./config no-shared -fPIC`
@@ -65,7 +65,7 @@ To configure and build the OpenSSL libraries, we suggest to run the following co
 `make`
 
 The steps above permit to generate two static libraries (libcrypto.a and libssl.a) that will be located in the root of the directory containing the OpenSSL source code.
-To compile NetProxy without installing them, copy those files in the directory _externals/openssl/1.0.2h/<linux-version>/lib/_, where Linux-version depends on the architecture of your machine and the compiler version used.
+To compile NetProxy without installing them, copy those files in the directory _externals/openssl/1.0.2h/**linux-version**/lib/_, where **linux-version** depends on the architecture of your machine and the compiler version used.
 
 #### Suggestions on building the Protobuf Library
 The source code for Protobuf 3.1.0 can be found at the path _externals/protobuf/protobuf-3.1.0/sources/_.
@@ -80,7 +80,7 @@ To configure and build the Protobuf libraries, we suggest to run the following c
 `make`
 
 The steps above permit to generate three static libraries (libprotobuf.a, libprotobuf-lita.a, and libprotoc.a) that will be located in the _externals/protobuf/protobuf-3.1.0/sources/src/.libs/_ directory.
-To compile NetProxy without installing them, copy those files in the directory _externals/protobuf/protobuf-3.1.0/<linux-version>/lib/_, where Linux-version depends on the architecture of your machine and the compiler version used.
+To compile NetProxy without installing them, copy those files in the directory _externals/protobuf/protobuf-3.1.0/**linux-version**/lib/_, where **linux-version** depends on the architecture of your machine and the compiler version used.
 
 # Installation
 Installation of NetProxy once the executable has been compiled consists in installing and configuring the TUN/TAP virtual network interface. Note that the following steps are only necessary to use NetProxy in Host mode, as Gateway mode does not require the support of a virtual network interface.
