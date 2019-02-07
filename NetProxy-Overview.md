@@ -69,7 +69,7 @@ To build the Protobuf library for X64 (Win64) Windows machines execute these com
     cd solution_x64
     cmake -G "Visual Studio 15 2017 Win64" ../..
 
-This should create a Visual Studio 2017 solution under _externals-win/protobuf/sources/cmake/build/solution__x64/_. Open the solution file _protobuf.sln_ using Visual Studio 2017, select the configuration you want to build (NetProxy requires Debug and Release versions of the library) and build the "libprotobuf" project.
+This should create a Visual Studio 2017 solution under _externals-win/protobuf/sources/cmake/build/solution_x64/_. Open the solution file _protobuf.sln_ using Visual Studio 2017, select the configuration you want to build (NetProxy requires Debug and Release versions of the library) and build the "libprotobuf" project.
 
 Once the process is finished, and depending on the chosen build configuration, a file named _libprotobufd.lib_ (for Debug builds) or _libprotobuf.lib_ (for Release builds) will be generated in the Debug or Release directory, respectively. We suggest to build both versions, copy the library files to _externals-win/protobuf/protobuf-3.1.0/lib/vs2015/x64/_, and rename the files this way:
 * libprotobuf.lib to libprotobuf_MT.lib
