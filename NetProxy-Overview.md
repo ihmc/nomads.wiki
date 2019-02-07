@@ -29,7 +29,7 @@ NetProxy is available for 32/64 bit Windows and Linux Operating Systems. It was 
 The following list describes the main directories and content of the ACM NetProxy Project.
 - aci/cpp/netProxy - Source files of the ACM NetProxy Project
 - aci/cpp/netProxy/linux - Linux Makefiles to compile NetProxy under a 32/64 bit Linux OS.
-- aci/cpp/netProxy/win32 - Microsoft Visual Studio 2013 Solution and Project files
+- aci/cpp/netProxy/win32 - Microsoft Visual Studio 2017 Solution and Project files
 - aci/conf - Folder containing all configuration files of NetProxy
 
 
