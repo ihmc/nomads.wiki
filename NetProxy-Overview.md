@@ -35,7 +35,9 @@ The following list describes the main directories and content of the ACM NetProx
 
 # Compilation
 ## Windows OS
-To compile NetProxy under Windows operating systems, it is possible to open the NetProxy solution file using Microsoft Visual Studio 2017 and compile the application from there. Alternatively, it should be possible to compile NetProxy using the Cygwin environment under Windows and one of the makefile located in the aci/cpp/netProxy/linux folder. We have never tested this latter possibility.
+To compile NetProxy under Windows operating systems, it is possible to open the NetProxy solution file located at using Microsoft Visual Studio 2017 and compile the application from there. Alternatively, it should be possible to compile NetProxy using the Cygwin environment under Windows and one of the makefile located in the aci/cpp/netProxy/linux folder. We have never tested this latter possibility.
+
+Before 
 
 ### Note on third-party Libraries
 All necessary precompiled libraries are available in the _externals-win_ directory and its subdirectories, with the sole exception of the Protobuf library. Cmake and Visual Studio 2017 are the only tools required to build the Protobuf library under Linux.
