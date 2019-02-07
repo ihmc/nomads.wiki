@@ -44,6 +44,7 @@ The following is a quick reference guide to build Protobuf under Windows using C
 
 #### Build the Windows Protobuf Library for Win32 Machines
 To build the Protobuf library for X86 (Win32) Windows machines execute these commands from a command line:
+
     cd externals-win/protobuf/sources/cmake/
     mkdir build
     cd build
