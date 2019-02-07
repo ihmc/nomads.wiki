@@ -38,9 +38,11 @@ The following list describes the main directories and content of the ACM NetProx
 To compile NetProxy under Windows operating systems, it is possible to open the NetProxy solution file using Microsoft Visual Studio 2017 and compile the application from there. Alternatively, it should be possible to compile NetProxy using the Cygwin environment under Windows and one of the makefile located in the aci/cpp/netProxy/linux folder. We have never tested this latter possibility.
 
 ### Note on third-party Libraries
-All necessary precompiled libraries are available in the _externals-win_ directory and its subdirectories, with the sole exception of the Protobuf library. Cmake and Visual Studio are the only tools required to build the Protobuf library under Linux.
+All necessary precompiled libraries are available in the _externals-win_ directory and its subdirectories, with the sole exception of the Protobuf library. Cmake and Visual Studio 2017 are the only tools required to build the Protobuf library under Linux.
+
 All source code for Protobuf 3.1.0 is available under the directory _externals-win/protobuf/sources/_. In order to compile all necessary versions of the Protobuf library from its sources under Windows, we suggest to use Cmake to generate a Visual Studio solution that can be used for compilation.
-The following is a quick reference guide to build Protobuf under Windows using Cmake and Visual Studio. The file _externals-win/protobuf/sources/cmake/README.md_ contains further details on the matter and alternative building solutions.
+
+The following is a quick reference guide to build Protobuf under Windows using Cmake and Visual Studio 2017. The file _externals-win/protobuf/sources/cmake/README.md_ contains further details on the matter and alternative building solutions.
 
 #### Build the Windows Protobuf Library for Win32 Machines
 To build the Protobuf library for X86 (Win32) Windows machines execute these commands from a command line:
@@ -52,7 +54,8 @@ To build the Protobuf library for X86 (Win32) Windows machines execute these com
     cd solution_x86
     cmake -G "Visual Studio 15 2017" ../..
 
-This should create a Visual Studio 2017 solution under _externals-win/protobuf/sources/cmake/build/solution__x86/_. Open the solution file _protobuf.sln_ using Visual Studio 2017, select the configuration you want to build (NetProxy requires Debug and Release versions of the library) and build the "libprotobuf" project.
+This should create a Visual Studio 2017 solution under _externals-win/protobuf/sources/cmake/build/solution_x86/_. Open the solution file _protobuf.sln_ using Visual Studio 2017, select the configuration you want to build (NetProxy requires Debug and Release versions of the library) and build the "libprotobuf" project.
+
 Once the process is finished, and depending on the chosen build configuration, a file named _libprotobufd.lib_ (for Debug builds) or _libprotobuf.lib_ (for Release builds) will be generated in the Debug or Release directory, respectively. We suggest to build both versions, copy the library files to _externals-win/protobuf/protobuf-3.1.0/lib/vs2015/x86/_, and rename the files this way:
 * libprotobuf.lib to libprotobuf_MT.lib
 * libprotobufd.lib to libprotobuf_MTd.lib
@@ -60,12 +63,14 @@ Once the process is finished, and depending on the chosen build configuration, a
 
 #### Build the Windows Protobuf Library for Win64 Machines
 To build the Protobuf library for X64 (Win64) Windows machines execute these commands from a command line:
+
     cd externals-win/protobuf/sources/cmake/build
     mkdir solution_x64
     cd solution_x64
     cmake -G "Visual Studio 15 2017 Win64" ../..
 
 This should create a Visual Studio 2017 solution under _externals-win/protobuf/sources/cmake/build/solution__x64/_. Open the solution file _protobuf.sln_ using Visual Studio 2017, select the configuration you want to build (NetProxy requires Debug and Release versions of the library) and build the "libprotobuf" project.
+
 Once the process is finished, and depending on the chosen build configuration, a file named _libprotobufd.lib_ (for Debug builds) or _libprotobuf.lib_ (for Release builds) will be generated in the Debug or Release directory, respectively. We suggest to build both versions, copy the library files to _externals-win/protobuf/protobuf-3.1.0/lib/vs2015/x64/_, and rename the files this way:
 * libprotobuf.lib to libprotobuf_MT.lib
 * libprotobufd.lib to libprotobuf_MTd.lib
