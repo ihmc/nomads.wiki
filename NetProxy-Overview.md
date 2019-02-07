@@ -35,7 +35,7 @@ The following list describes the main directories and content of the ACM NetProx
 
 # Compilation
 ## Windows OS
-To compile NetProxy under Windows operating systems, it is possible to open the NetProxy solution file located at _aci/cpp/netProxy/win32/NetProxy.sln_ using Microsoft Visual Studio 2017 and compile the application from there. Alternatively, it should be possible to compile NetProxy using the Cygwin environment under Windows and one of the makefile located in the aci/cpp/netProxy/linux folder. We have never tested this latter possibility.
+To compile NetProxy under Windows operating systems, it is possible to open the NetProxy solution file located at _aci/cpp/netProxy/win32/NetProxy.sln_ using Microsoft Visual Studio 2017 and build the executable from there. Alternatively, it should be possible to compile NetProxy using the Cygwin environment under Windows and one of the makefile located in the aci/cpp/netProxy/linux folder. We have never tested this latter possibility.
 
 Before proceeding with the compilation using Visual Studio 2017, it is necessary to make sure that all third-party libraries are located in the right directories. More details on this in the Section below.
 
