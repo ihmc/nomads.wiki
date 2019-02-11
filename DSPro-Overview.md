@@ -42,7 +42,7 @@ _path\to\nomads\externals-win\protobuf\3.6.1\lib\vs2017\<architecture_name>\_
 
 Above, _<architecture_name>_ is either "x86" or "x64", depending on the architecture when creating the solution file with cmake.
 
-If you encounter issues building the library, additional information is available in the [README.md file](https://github.com/ihmc/nomads/blob/master/externals-win/protobuf/3.6.1/sources/cmake/README.md) under the _cmake/_ directory.
+If you encounter issues building the library, additional information is available in the [README.md](https://github.com/ihmc/nomads/blob/master/externals-win/protobuf/3.6.1/sources/cmake/README.md) file under the _cmake/_ directory.
 
 
 ## Linux OS
