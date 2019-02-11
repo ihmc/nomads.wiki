@@ -48,8 +48,74 @@ If you encounter issues building the library, additional information is availabl
 
 ## Linux Operating Systems
 To compile DSPro under Linux operating systems, the gcc compiler and the make and configure commands need to be installed on your system. The folder `aci/cpp/dspro2/linux` contains the necessary Makefile. The Makefile detects the local computer architecture and compiles the code accordingly.
+Before launching the compilation, please make sure that all necessary third-party libraries have been compiled and copied to the proper location (more details on this process below). Once that is done, open a terminal and change your current directory to `path/to/nomads/aci/cpp/dspro2/linux`. From there, simply type and execute `make`.
 
-In order to launch compilation, open a terminal and change your current directory to `your/path/to/aci/cpp/dspro2/linux`. From there, simply type and execute `make`.
+In order to link successfully, the DSPro Makefile requires the Protobuf and OpenSSL static libraries, which are not included in this repository due to reasons related to the large size of those libraries.
+The next Sections provides more details on the compilation of Protobuf and OpenSSL under Linux OSs.
+
+### Compiling Google Protobuf Libraries under Linux OS
+The source code for Protobuf 3.6.1 is located at the directory _path/to/nomads/externals/protobuf/3.6.1/sources_.
+The following tools are necessary to build Protobuf under Linux:
+
+  * autoconf
+  * automake
+  * libtool
+  * make
+  * g++
+  * unzip
+
+On Ubuntu/Debian, it is possible to install them running the following command:
+
+    sudo apt-get install autoconf automake libtool curl make g++ unzip
+
+If you are using a different Linux distribution, please make sure you have installed those packages before proceeding.
+The following steps should be sufficient to successfully compile the library and put it in the right location for the DSPro Makefile to link to it:
+
+   cd path/to/nomads/externals/protobuf/3.6.1/sources
+   ./configure --disable-shared
+   make
+   cd src/.libs
+   cp libprotobuf.a ../../../lib/<linux-architecture-glibc>/
+
+<architecture-glibc> depends on the target machine's architecture and glibc version and it must be one of the following:
+
+  * linux
+  * linux-arm
+  * linux-glibc22
+  * linux64
+  * linux64-arm
+  * linux64-glibc22
+
+
+### Compiling OpenSSL under Linux OS
+The source code for OpenSSL is located at the directory _path/to/nomads/externals/openssl/1.0.2h/sources_.
+The following tools are necessary to build Protobuf under Linux:
+
+  * make
+  * Perl 5
+
+On Ubuntu/Debian, it is possible to install them running the following command:
+
+    sudo apt-get install make perl
+
+If you are using a different Linux distribution, please make sure you have installed those packages before proceeding.
+The following steps should be sufficient to successfully compile the library and put it in the right location for the DSPro Makefile to link to it:
+
+   cd path/to/nomads/externals/openssl/1.0.2h/sources
+   ./config no-zlib no-shared
+   make depend
+   make
+   cp *.a ../lib/<linux-architecture-glibc>/
+
+Just like for the Protbuf libraries, <architecture-glibc> depends on the target machine's architecture and glibc version and it must be one of the following:
+
+  * linux
+  * linux-arm
+  * linux-glibc22
+  * linux64
+  * linux64-arm
+  * linux64-glibc22
+
 
 # DSPro VM
 DSPro can be provided pre-compiled and pre-configured in a pre-configured Ubuntu Linux virtual machine. In the VM, all the files related to DSPro are located at ~/IHMC, in particular the IHMC directory is structured as follows:
