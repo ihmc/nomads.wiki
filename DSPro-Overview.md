@@ -19,7 +19,8 @@ The following list describes the main directories and content of the DSPro Proje
 
 # Compilation
 ## Microsoft Windows Operating Systems
-To compile DSPro under Windows OSs, it is possible to open the DSPro solution file using Microsoft Visual Studio and compile the application from there, after having built all necessary third-party libraries and put them in the proper directories.
+To compile DSPro under Windows OSs, it is possible to open the DSPro solution file using Microsoft Visual Studio and compile the application from there after having built all necessary third-party libraries and put them in the proper directories.
+
 The next Section provides more details on the third-party libraries that DSPro requires.
 
 ### Compiling Google Protobuf Libraries under Windows OS
