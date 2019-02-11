@@ -18,8 +18,32 @@ The following list describes the main directories and content of the DSPro Proje
 * `aci/conf` - Folder containing all configuration files of DSPro
 
 # Compilation
-To compile DSPro under Windows operating systems it is possible to open the DSPro solution file using Microsoft Visual Studio and compile the application from there.
+## Microsoft Windows Operating Systems
+To compile DSPro under Windows OSs, it is possible to open the DSPro solution file using Microsoft Visual Studio and compile the application from there, after having built all necessary third-party libraries and put them in the proper directories.
+The next Section provides more details on the third-party libraries that DSPro requires.
 
+### Compiling Google Protobuf Libraries under Windows OS
+DSPro needs to link to a number of third-party libraries; for simplicity, we already included most of them into the repository. However, due to the large file size of the Google Protobuf static libraries, the user is required to compile the necessary versions (debug/release build for x86/x64 systems) of the that library starting from the source code provided at _D:\code\nomads-github\externals-win\protobuf\3.6.1\sources_ before proceeding with building DSPro.
+
+To compile those libraries under Windows OSs using Microsoft Visual Studio 2017 and without the support for ZLIB (not required by DSPro), you first need to have cmake in your system PATH.
+Then, you can follow these steps from the root directory of the Protobuf source code:
+
+    mkdir build
+    cd build
+    mkdir <architecture_name>  # e.g., "x86" or "x64"
+    cd <architecture_name>
+    # use "Visual Studio 15 2017" for 32-bits architectures or "Visual Studio 15 2017 Win64" for 64-bits architectures
+    cmake -G "Visual Studio 15 2017" -Dprotobuf_BUILD_TESTS=OFF ../..
+
+The last command creates a protobuf.sln VS2017 solution file in the current directory that can be opened with Visual Studio 2017 to build Debug and Release versions of the Protobuf static library ("libprotobuf" project). This will create two .lib files under the _Debug/_ and _Release/_ directories: _libprotobufd.lib_ and _libprotobuf.lib_, respectively.
+Rename the former to _libprotobuf_MTd.lib_ and the latter to _libprotobuf_MT.lib_ and copy them to:
+
+_path\to\nomads\externals-win\protobuf\3.6.1\lib\vs2017\<architecture_name>\_
+
+Above, _<architecture_name>_ is either "x86" or "x64", depending on the architecture when creating the solution file with cmake.
+
+
+## Linux OS
 To compile DSPro under Linux operating systems, the gcc compiler and the make and configure commands need to be installed on your system. The folder `aci/cpp/dspro2/linux` contains the necessary Makefile. The Makefile detects the local computer architecture and compiles the code accordingly.
 
 In order to launch compilation, open a terminal and change your current directory to `your/path/to/aci/cpp/dspro2/linux`. From there, simply type and execute `make`.
