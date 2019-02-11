@@ -46,7 +46,7 @@ Above, _<architecture_name>_ is either "x86" or "x64", depending on the architec
 If you encounter issues building the library, additional information is available in the [README.md](https://github.com/ihmc/nomads/blob/master/externals-win/protobuf/3.6.1/sources/cmake/README.md) file under the _cmake/_ directory.
 
 
-## Linux OS
+## Linux Operating Systems
 To compile DSPro under Linux operating systems, the gcc compiler and the make and configure commands need to be installed on your system. The folder `aci/cpp/dspro2/linux` contains the necessary Makefile. The Makefile detects the local computer architecture and compiles the code accordingly.
 
 In order to launch compilation, open a terminal and change your current directory to `your/path/to/aci/cpp/dspro2/linux`. From there, simply type and execute `make`.
