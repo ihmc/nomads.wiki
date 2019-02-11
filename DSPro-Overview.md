@@ -69,11 +69,11 @@ On Ubuntu/Debian, it is possible to install them running the following command:
 If you are using a different Linux distribution, please make sure you have installed those packages before proceeding.
 The following steps should be sufficient to successfully compile the library and put it in the right location for the DSPro Makefile to link to it:
 
-   cd path/to/nomads/externals/protobuf/3.6.1/sources
-   ./configure --disable-shared
-   make
-   cd src/.libs
-   cp libprotobuf.a ../../../lib/<linux-architecture-glibc>/
+    cd path/to/nomads/externals/protobuf/3.6.1/sources
+    ./configure --disable-shared
+    make
+    cd src/.libs
+    cp libprotobuf.a ../../../lib/<linux-architecture-glibc>/
 
 `<architecture-glibc>` depends on the target machine's architecture and glibc version and it must be one of the following:
 
@@ -101,11 +101,11 @@ On Ubuntu/Debian, it is possible to install them running the following command:
 If you are using a different Linux distribution, please make sure you have installed those packages before proceeding.
 The following steps should be sufficient to successfully compile the library and put it in the right location for the DSPro Makefile to link to it:
 
-   cd path/to/nomads/externals/openssl/1.0.2h/sources
-   ./config no-zlib no-shared
-   make depend
-   make
-   cp *.a ../lib/<linux-architecture-glibc>/
+    cd path/to/nomads/externals/openssl/1.0.2h/sources
+    ./config no-zlib no-shared
+    make depend
+    make
+    cp *.a ../lib/<linux-architecture-glibc>/
 
 Just like for the Protbuf libraries, `<architecture-glibc>` depends on the target machine's architecture and glibc version and it must be one of the following:
 
