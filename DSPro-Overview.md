@@ -23,15 +23,15 @@ To compile DSPro under Windows OSs, it is possible to open the DSPro solution fi
 The next Section provides more details on the third-party libraries that DSPro requires.
 
 ### Compiling Google Protobuf Libraries under Windows OS
-DSPro needs to link to a number of third-party libraries; for simplicity, we already included most of them into the repository. However, due to the large file size of the Google Protobuf static libraries, the user is required to compile the necessary versions (debug/release build for x86/x64 systems) of the that library starting from the source code provided at _D:\code\nomads-github\externals-win\protobuf\3.6.1\sources_ before proceeding with building DSPro.
+DSPro needs to link to a number of third-party libraries; for simplicity, we already included most of them into the repository. However, due to the large file size of the Google Protobuf static libraries, the user is required to compile the necessary versions (debug/release build for x86/x64 systems) of the that library starting from the source code provided at _path\to\nomads\externals-win\protobuf\3.6.1\sources_ before proceeding with building DSPro.
 
 To compile those libraries under Windows OSs using Microsoft Visual Studio 2017 and without the support for ZLIB (not required by DSPro), you first need to have cmake in your system PATH.
 Then, you can follow these steps from the root directory of the Protobuf source code:
 
     mkdir build
     cd build
-    mkdir <architecture_name>  # e.g., "x86" or "x64"
-    cd <architecture_name>
+    mkdir _<architecture_name>_  # e.g., "x86" or "x64"
+    cd _<architecture_name>_
     # use "Visual Studio 15 2017" for 32-bits architectures or "Visual Studio 15 2017 Win64" for 64-bits architectures
     cmake -G "Visual Studio 15 2017" -Dprotobuf_BUILD_TESTS=OFF ../..
 
