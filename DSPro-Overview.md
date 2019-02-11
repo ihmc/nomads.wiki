@@ -30,8 +30,8 @@ Then, you can follow these steps from the root directory of the Protobuf source 
 
     mkdir build
     cd build
-    mkdir _<architecture_name>_  # e.g., "x86" or "x64"
-    cd _<architecture_name>_
+    mkdir <architecture_name>  # e.g., "x86" or "x64"
+    cd <architecture_name>
     # use "Visual Studio 15 2017" for 32-bits architectures or "Visual Studio 15 2017 Win64" for 64-bits architectures
     cmake -G "Visual Studio 15 2017" -Dprotobuf_BUILD_TESTS=OFF ../..
 
