@@ -136,6 +136,13 @@ To configure and build the Protobuf libraries, we suggest to run the following c
 The steps above permit to generate three static libraries (libprotobuf.a, libprotobuf-lita.a, and libprotoc.a) that will be located in the _externals/protobuf/protobuf-3.1.0/sources/src/.libs/_ directory.
 To compile NetProxy without installing them, copy those files in the directory _externals/protobuf/protobuf-3.1.0/**linux-version**/lib/_, where **linux-version** depends on the architecture of your machine and the compiler version used.
 
+#### Autotools errors
+While compiling external libraries and dependencies, errors might occur due to different version of aclocal and other autotools utilities. If this happens, you can run
+
+    autoreconf -f -i
+
+from the directory that contains the _configure_ file of the library you are trying to build.
+
 # Installation
 Installation of NetProxy once the executable has been compiled consists in installing and configuring the TUN/TAP virtual network interface. Note that the following steps are only necessary to use NetProxy in Host mode, as Gateway mode does not require the support of a virtual network interface.
 
