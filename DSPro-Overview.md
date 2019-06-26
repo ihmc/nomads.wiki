@@ -118,13 +118,12 @@ Just like for the Protbuf libraries, `<architecture-glibc>` depends on the targe
 
 If you encounter errors when compiling OpenSSL, further details are available in the [INSTALL](https://github.com/ihmc/nomads/blob/master/externals/openssl/1.0.2h/sources/INSTALL) file located at the root of the OpenSSL source code directory.
 
-#### Autotools errors
+### Autotools errors
 While compiling external libraries and dependencies, errors might occur due to different version of aclocal and other autotools utilities. If this happens, you can run
 
     autoreconf -f -i
 
 from the directory that contains the _configure_ file of the library you are trying to build.
-
 
 # DSPro VM
 DSPro can be provided pre-compiled and pre-configured in a pre-configured Ubuntu Linux virtual machine. In the VM, all the files related to DSPro are located at ~/IHMC, in particular the IHMC directory is structured as follows:
